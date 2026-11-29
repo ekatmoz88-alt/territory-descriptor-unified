@@ -1,20 +1,10 @@
-# Адресная подсистема — модели, справочник типов и поиск ФИАС
+# Адресная подсистема — модели, справочники и ФИАС
 
-## Область документа
+## Модели адреса
 
-Страница описывает три разных уровня адресной функциональности:
+### UmmsAddressModel
 
-1. адресные данные UMMS;
-2. локальную модель хранения XML-адреса в SQLite;
-3. WPF-поиск адреса, справочник типов адресов и автодополнение ФИАС.
-
-Эти уровни связаны предметной областью, но не должны считаться одним классом или единым механизмом преобразования. Прямой маппинг между ними подтверждён не полностью.
-
-## 1. Модели адреса
-
-### 1.1. Адресный блок UMMS
-
-`Common.Data.Models.Umms.UmmsAddressModel` — модель адресного блока UMMS.
+`Common.Data.Models.Umms.UmmsAddressModel` — адресный блок UMMS.
 
 | Свойство | Тип |
 |---|---|
@@ -26,13 +16,9 @@
 | `Address` | `string` |
 | `Signals` | `List<UmmsSignalModel>` |
 
-Модель содержит идентификатор адреса UMMS, тип, временные границы `AddressFrom` и `AddressTo`, текстовое представление адреса и список `UmmsSignalModel`.
+### AddressXmlModel
 
-Публичная инвентаризация UMMS также перечисляет операции `getPersonAddresses` и `getAddressDetail`. Наличие одноимённой предметной модели само по себе не доказывает точную сигнатуру SOAP-ответа или то, что каждая из этих операций непосредственно возвращает `UmmsAddressModel`.
-
-### 1.2. XML-модель локального SQLite-хранилища
-
-`DbStationary.Models.AddressXmlModel` — отдельная модель локального слоя хранения.
+`DbStationary.Models.AddressXmlModel` — отдельная модель локального SQLite-хранилища.
 
 | Свойство | Тип |
 |---|---|
@@ -40,93 +26,60 @@
 | `DataXml` | `string` |
 | `Created` | `DateTime` |
 
-В `SQLiteMaps.AddressXmlModelMap` эта модель создаётся из текущей строки результата SQLite:
+`SQLiteMaps.AddressXmlModelMap` читает `ID` через `GetInt`, `DataXml` через `GetStringNullable`, `Created` через `GetDateTime`. Для SQL `NULL` в `DataXml` метод `GetStringNullable` возвращает пустую строку. Маппер не разбирает XML и не создаёт `UmmsAddressModel`. Прямое преобразование между двумя моделями не подтверждено.
 
-| Колонка SQLite | Свойство | Чтение |
-|---|---|---|
-| `ID` | `Id` | `GetInt` |
-| `DataXml` | `DataXml` | `GetStringNullable` |
-| `Created` | `Created` | `GetDateTime` |
+## Справочник типов адресов
 
-Для `DataXml` используется `GetStringNullable`. По реализации `SQLiteDataReaderEx` значение SQL `NULL` при таком чтении превращается в пустую строку. Маппер не разбирает XML и не создаёт `UmmsAddressModel`.
+`Common.Data.Models.AddressTypeModel` содержит строковые поля `Id`, `Name`, `Code`.
 
-Таким образом, `UmmsAddressModel` и `AddressXmlModel` имеют разное назначение: первая описывает адресный блок UMMS, вторая — запись с XML-данными в SQLite.
-
-## 2. Справочник типов адресов
-
-### 2.1. Модель AddressTypeModel
-
-`Common.Data.Models.AddressTypeModel` содержит три строковых поля:
-
-| Поле | Тип |
-|---|---|
-| `Id` | `string` |
-| `Name` | `string` |
-| `Code` | `string` |
-
-### 2.2. AddressTypeProvider
-
-`Common.Data.Providers.AddressTypeProvider` загружает справочник из CSV-файла:
-
-`Dics\dict_rp_ApplicationPlace.csv`
-
-Подтверждённое поведение чтения:
-
-- загрузка выполняется лениво;
-- разделитель полей — точка с запятой (`;`);
+`Common.Data.Providers.AddressTypeProvider` лениво читает CSV `Dics\dict_rp_ApplicationPlace.csv`:
+- разделитель — `;`;
 - первая строка пропускается как заголовок;
-- двойные кавычки (`"`) удаляются при очистке значений.
+- двойные кавычки удаляются при очистке значений.
 
-Доступные сведения не устанавливают поведение при отсутствии файла, некорректном количестве столбцов, дублирующихся кодах или ошибках чтения. Эти сценарии здесь не специфицируются.
+Поведение при отсутствии файла, неверной структуре CSV и ошибках чтения не описывается.
 
-## 3. Поиск адресов и ФИАС
+## Поиск адресов и ФИАС
 
-### 3.1. AddressSearchModel
+### AddressSearchModel
 
-`Common.Data.Models.AddressSearchModel` наследуется от `BaseModel` и содержит следующие поля:
+`Common.Data.Models.AddressSearchModel` наследуется от `BaseModel`. Поля:
 
-| Группа | Поля |
-|---|---|
-| Тип адреса | `AddressTypeName`, `AddressTypeCode` |
-| Адрес | `Locality`, `Building` |
-| Дата актуальности | `ActualDate`, `IsActualDateSelected` |
-| ФИАС | `FiasCode` |
-| Страна | `CountryName`, `CountryId` |
-| Корпуса и строения | `HousingCode1`–`HousingCode5`, `HousingValue1`–`HousingValue5` |
+- `AddressTypeName`, `AddressTypeCode`;
+- `Locality`, `Building`;
+- `ActualDate`, `IsActualDateSelected`;
+- `FiasCode`;
+- `CountryName`, `CountryId`;
+- пять пар: `HousingCode1`–`HousingCode5` и `HousingValue1`–`HousingValue5`.
 
-Типы отдельных свойств в переданном описании не указаны, поэтому они здесь не выводятся по именам.
+Типы этих свойств в переданном описании не указаны.
 
-### 3.2. AddressSearchViewModel и AddressSearchProvider
+### AddressSearchViewModel и AddressSearchProvider
 
-`Common.Wpf.ViewModels.AddressSearchViewModel` — ViewModel для UI-представления поиска адреса.
+`Common.Wpf.ViewModels.AddressSearchViewModel` — ViewModel поиска. `Common.Wpf.Providers.AddressSearchProvider.GetModels()` возвращает пустую `ObservableCollection<AddressSearchViewModel>`; тестовые заглушки закомментированы. Метод не подтверждает загрузку сохранённых моделей или результатов.
 
-`Common.Wpf.Providers.AddressSearchProvider.GetModels()` в подтверждённой версии исходника возвращает пустую `ObservableCollection<AddressSearchViewModel>`. Тестовые заглушки в методе закомментированы.
+### AddressSearchControl
 
-Следовательно, по этому методу нельзя утверждать, что провайдер загружает сохранённые поисковые модели, получает их из БД или формирует начальный список. Фактически возвращается пустая коллекция.
+`Common.Wpf.AddressSearchControl` — WPF-контрол. При загрузке заполняет `AddressTypes`, `Countries` через `CountryProvider.GetData()` и `Housings` через `HousingProvider.GetData()`.
 
-### 3.3. AddressSearchControl
+При вводе в `FiasComboBox` контрол проверяет `FiasUrl`. Если URL отсутствует, показывает «Заполните адрес ФИАС сервиса в настройках». Если URL задан, запускает автодополнение через `_fiasClient.GetResult(...)` асинхронно с `DispatcherPriority.Background`.
 
-`Common.Wpf.AddressSearchControl` — WPF-контрол поиска адреса.
+Формат запроса и ответа, endpoint, debounce, отмена запросов и обработка сетевых ошибок не подтверждены.
 
-При загрузке контрол наполняет коллекции:
+### AddressSearchControl.g.cs
 
-- `AddressTypes` — типы адресов;
-- `Countries` — результат `CountryProvider.GetData()`;
-- `Housings` — результат `HousingProvider.GetData()`.
+`AddressSearchControl.g.cs` — автогенерируемый WPF-файл (`PresentationBuildTasks 4.0.0.0`), а не отдельный источник бизнес-логики.
 
-При вводе текста в `FiasComboBox` контрол выполняет проверку настроек ФИАС:
+## Границы и связи
 
-1. Проверяет наличие `FiasUrl`.
-2. Если URL не задан, выводит сообщение: «Заполните адрес ФИАС сервиса в настройках».
-3. При наличии URL запускает запрос автодополнения через `_fiasClient.GetResult(...)`.
-4. Запрос выполняется асинхронно с использованием `DispatcherPriority.Background`.
+`UmmsAddressModel` описывает адресный блок UMMS; `AddressXmlModel` — XML-запись SQLite; `AddressTypeModel` — элемент справочника; `AddressSearchModel` — данные поиска; `AddressSearchControl` — UI. Эти сущности нельзя считать одним типом или автоматической цепочкой преобразования.
 
-Подтверждённое описание не задаёт точный формат запроса, endpoint, параметры, debounce, отмену предыдущих запросов, обработку сетевых ошибок или формат ответа. Эти детали нельзя выводить только из факта вызова `GetResult(...)`.
+Операции UMMS `getPersonAddresses` и `getAddressDetail` перечислены в инвентаризации SOAP, но прямая связь каждой операции с `UmmsAddressModel` не утверждается.
 
-### 3.4. Автогенерируемый файл
+Документ основан на предоставленном пакете подтверждённых сведений и фактическом коде `SQLiteMaps.cs`.
 
-`AddressSearchControl.g.cs` создаётся WPF build tooling (`PresentationBuildTasks 4.0.0.0`). Это автогенерируемый файл. Он не рассматривается как отдельный источник бизнес-логики и не документируется вместо исходного `AddressSearchControl`.
+## Связанные страницы
 
-## 4. Разделенерируемый файл
-
-`AddressSearchControl.g.cs` создаётся WPF build tooling (`PresentationBuildTasks 4.0.0.0`). Это автогенерируемый файл. Он не рассматривается как отдельный источник бизнес-логики и не документируется вместо исходного `AddressSearchControl`.
+- [UMMS Descriptor](umms-descriptor-inventory.md)
+- [SQLiteMaps](sources/DbStationary.Data/SQLiteMaps.md)
+- [SQLite Data Access Layer](sqlite-data-layer.md)
