@@ -35,7 +35,7 @@ namespace DbStationary.Data
 
         private ConnectionFactory()
         {
-            var connStr = ConnectionString.Replace(@"file:\\", "");
+            var connStr = ConnectionString.Replace(@"file:\", "");
             _connection = new SQLiteConnection(connStr);
             _connection.Open();
         }
@@ -58,7 +58,7 @@ namespace DbStationary.Data
 
 1. The factory stores its instance in the static field `_instance`.
 2. The connection string points to `MainDB.db3`, using the directory derived from the executing assembly's `CodeBase`.
-3. The private constructor removes the `file:\\` prefix from the connection string, creates a `SQLiteConnection` and calls `Open()`.
+3. The private constructor removes the `file:\` prefix from the connection string, creates a `SQLiteConnection` and calls `Open()`.
 4. `GetConnection()` creates the factory on first access and returns its stored connection.
 5. Subsequent calls return the same `SQLiteConnection` object.
 
