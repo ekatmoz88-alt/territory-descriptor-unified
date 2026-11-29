@@ -6,6 +6,7 @@
 - [UMMS: модели персоны, SOAP-клиент и пробелы доказательств](umms-client.md)
 - [SQLite Data Access Layer](sqlite-data-layer.md)
 - [SQLiteDataReaderEx — чтение типизированных значений](sources/DbStationary.Data/SQLiteDataReaderEx.md)
+- [SQLiteMaps — сопоставление строк SQLite с моделями](sources/DbStationary.Data/SQLiteMaps.md)
 - [OCR и распознавание шрифтов — реконструкция по исходным листингам](docs/ocr-font-recognition-review.md)
 - [Обмен файлами и MRZ](../architecture/data-exchange-and-mrz.md)
 - [MRZ TD3 — структура, контрольные цифры и проверки](mrz-td3-spec.md)
