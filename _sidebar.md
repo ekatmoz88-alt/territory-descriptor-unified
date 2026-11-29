@@ -28,6 +28,7 @@
 - [SQLiteCommandEx — command execution](/as-built/sources/DbStationary.Data/SQLiteCommandEx.md)
 - [SQLiteCommandEx — parameter helpers](/as-built/sources/DbStationary.Data/SQLiteCommandEx_Params.md)
 - [OCR и распознавание шрифтов](/as-built/docs/ocr-font-recognition-review.md)
+- [SymbolAnalyzator — анализ признаков символа и хэширование](/as-built/ocr-symbol-analyzer.md)
 - [Матрица трассировки](/as-built/traceability.md)
 
 ## 4. Verification
