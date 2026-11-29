@@ -8,7 +8,8 @@
 
 - [ConnectionFactory — source and as-built analysis](sources/DbStationary.Data/ConnectionFactory.md)
 - [Original C# file](sources/DbStationary.Data/ConnectionFactory.cs)
-- [SQLiteCommandEx.cs — command execution](sources/DbStationary.Data/SQLiteCommandEx.cs)
+- [SQLiteCommandEx — command execution and result mapping](sources/DbStationary.Data/SQLiteCommandEx.md)
+- [Original C# command source](sources/DbStationary.Data/SQLiteCommandEx.cs)
 - [SQLiteCommandEx — parameter helpers](sources/DbStationary.Data/SQLiteCommandEx_Params.md)
 - [Original parameter source file](sources/DbStationary.Data/SQLiteCommandEx_Params.cs)
 - [SQLiteDataReaderEx.cs](sources/DbStationary.Data/SQLiteDataReaderEx.cs)

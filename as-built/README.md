@@ -4,9 +4,14 @@
 
 - [Обзор фактической реализации и границ компонентов](code-inventory.md)
 - [UMMS: модели персоны, SOAP-клиент и пробелы доказательств](umms-client.md)
+- [Адресная подсистема — модели, справочник типов и поиск ФИАС](address-subsystem.md)
 - [SQLite Data Access Layer](sqlite-data-layer.md)
+- [SQLiteDataReaderEx — чтение типизированных значений](sources/DbStationary.Data/SQLiteDataReaderEx.md)
+- [SQLiteMaps — сопоставление строк SQLite с моделями](sources/DbStationary.Data/SQLiteMaps.md)
 - [OCR и распознавание шрифтов — реконструкция по исходным листингам](docs/ocr-font-recognition-review.md)
+- [SymbolAnalyzator — анализ признаков символа и хэширование](ocr-symbol-analyzer.md)
 - [Обмен файлами и MRZ](../architecture/data-exchange-and-mrz.md)
+- [MRZ TD3 — структура, контрольные цифры и проверки](mrz-td3-spec.md)
 - [Матрица трассировки As-Specified ↔ Architecture ↔ As-Built](traceability.md)
 
 ## Ключевые оговорки
