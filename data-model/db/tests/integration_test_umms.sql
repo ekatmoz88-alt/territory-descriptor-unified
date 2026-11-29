@@ -100,3 +100,8 @@ INSERT INTO print_page_state (document_id, page_number, print_count, is_fixed, f
 INSERT INTO used_blank_journal (document_id, person_id, blank_series, blank_number, operator_login, is_spoiled, comment) VALUES
 (202, 2, '9999', '123456', 'admin', FALSE, 'Успешная печать бланка паспорта РФ'),
 (302, 3, '9999', '123456', 'admin', FALSE, 'Печать бланка по Сценарию №3');
+
+-- Contract-test scenarios for department dictionary migration (fixture-only; external ETL is not wired into this bundle).
+-- Required assertions: string codes retain leading zeros; historical name 'ОВД' is unchanged;
+-- empty raw date stays '' and parsed date is NULL; unknown source_region_id is reported and not name-matched;
+-- known region resolves by source_region_id; authority_code does not fill OfficialOrganId/authorityOrgan.
