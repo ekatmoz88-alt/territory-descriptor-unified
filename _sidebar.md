@@ -34,6 +34,7 @@
 ## 5. Data Model
 - [Модель данных](/data-model/README.md)
 - [ERD — 24 прикладные таблицы](/data-model/reconstructed-erd.md)
+- [Oracle: сверка логического и физического каталогов](/data-model/oracle-logical-vs-physical-reconciliation.md)
 - [Миграции и SQL-тесты](/data-model/db/README.md)
 
 ## Repository
