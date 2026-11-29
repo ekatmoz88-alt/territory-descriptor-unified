@@ -2,7 +2,7 @@ name: Territory Descriptor CI
 
 on:
   push:
-    branches: [ main, feat/unified-views-and-verification ]
+    branches: [ main, docs-update, feat/unified-views-and-verification ]
   pull_request:
     branches: [ main ]
 
