@@ -19,6 +19,7 @@
 - [Инвентаризация кода](/as-built/code-inventory.md)
 - [UMMS client и модели персоны](/as-built/umms-client.md)
 - [UMMS Descriptor — инвентаризация компонентов](/as-built/umms-descriptor-inventory.md)
+- [MRZ TD3 — структура и контрольные цифры](/as-built/mrz-td3-spec.md)
 - [SQLite Data Access Layer](/as-built/sqlite-data-layer.md)
 - [ConnectionFactory — SQLite connection](/as-built/sources/DbStationary.Data/ConnectionFactory.md)
 - [SQLiteCommandEx — command execution](/as-built/sources/DbStationary.Data/SQLiteCommandEx.md)

@@ -7,6 +7,7 @@
 - [SQLite Data Access Layer](sqlite-data-layer.md)
 - [OCR и распознавание шрифтов — реконструкция по исходным листингам](docs/ocr-font-recognition-review.md)
 - [Обмен файлами и MRZ](../architecture/data-exchange-and-mrz.md)
+- [MRZ TD3 — структура, контрольные цифры и проверки](mrz-td3-spec.md)
 - [Матрица трассировки As-Specified ↔ Architecture ↔ As-Built](traceability.md)
 
 ## Ключевые оговорки
