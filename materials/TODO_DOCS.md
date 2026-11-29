@@ -4,8 +4,8 @@
 
 ## Очередь из пяти пунктов
 
-- [ ] **1. SQLiteDataReaderEx** — отдельная as-built страница по типизированному чтению SQLite. На текущем HEAD страницы `as-built/sources/DbStationary.Data/SQLiteDataReaderEx.md` нет; пункт не закрыт.
-- [ ] **2. SQLiteMaps** — отдельная as-built страница по сопоставлению SQLite-колонок с моделями. На текущем HEAD страницы `as-built/sources/DbStationary.Data/SQLiteMaps.md` нет; пункт не закрыт.
+- [x] **1. SQLiteDataReaderEx** — `as-built/sources/DbStationary.Data/SQLiteDataReaderEx.md`. Документация сверена с исходником `SQLiteDataReaderEx.cs`; ссылка добавлена в боковое меню и оглавление As-Built.
+- [ ] **2. SQLiteMaps** — отдельная as-built страница по сопоставлению SQLite-колонок с моделями. Исходник `SQLiteMaps.cs` есть в репозитории; отдельная as-built страница ещё не создана.
 - [x] **3. Oracle: логический каталог и физическая спецификация** — `data-model/oracle-logical-vs-physical-reconciliation.md`. Коммит в `docs-update` ранее принят.
 - [x] **4. UMMS Descriptor: инвентаризация контрактов и границ доказательств** — `as-built/umms-descriptor-inventory.md`. Коммит: `e28825c458a7d7ffb3a50ecc78a61f32b8a7e744`.
 - [x] **5. MRZ TD3: формат, контрольные цифры и тестовые границы** — `as-built/mrz-td3-spec.md`. Коммит добавляется вместе с этой записью.
