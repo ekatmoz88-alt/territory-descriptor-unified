@@ -4,6 +4,7 @@
 
 - [Обзор фактической реализации и границ компонентов](code-inventory.md)
 - [UMMS: модели персоны, SOAP-клиент и пробелы доказательств](umms-client.md)
+- [Адресная подсистема — модели, справочник типов и поиск ФИАС](address-subsystem.md)
 - [SQLite Data Access Layer](sqlite-data-layer.md)
 - [SQLiteDataReaderEx — чтение типизированных значений](sources/DbStationary.Data/SQLiteDataReaderEx.md)
 - [SQLiteMaps — сопоставление строк SQLite с моделями](sources/DbStationary.Data/SQLiteMaps.md)

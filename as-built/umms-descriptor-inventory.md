@@ -43,6 +43,20 @@
 
 В локальном слое хранения названы объектные модели `UmmsPersonModel`, `UmmsDocumentModel`, `UmmsAddressModel`, `UmmsCaseModel` и идентификатор `UmmsID`. Эти имена приведены в документе о `CaseProvider`; они не заменяют полную спецификацию классов и не доказывают точное соответствие каждого поля SOAP DTO полю SQLite.
 
+Состав адресной модели `Common.Data.Models.Umms.UmmsAddressModel` дополнительно подтверждён предоставленным пакетом исходных материалов:
+
+| Свойство | Тип |
+|---|---|
+| `Id` | `int` |
+| `UmmsAddressId` | `string` |
+| `AddressType` | `string` |
+| `AddressFrom` | `string` |
+| `AddressTo` | `string` |
+| `Address` | `string` |
+| `Signals` | `List<UmmsSignalModel>` |
+
+`UmmsAddressModel` представляет адресный блок UMMS и включает коллекцию сигналов. Это отдельная модель от `DbStationary.Models.AddressXmlModel`, которая используется в SQLite DAL для хранения XML-строки адреса. Наличие двух типов не доказывает прямое преобразование одного в другой: `SQLiteMaps.AddressXmlModelMap` читает только `ID`, `DataXml` и `Created` и не создаёт `UmmsAddressModel`. Подробности поиска адресов и справочников вынесены в [Адресную подсистему](./address-subsystem.md).
+
 ### 1.3. Локальное хранение на компьютере
 
 Документ о локальном хранении подтверждает, что класс `DbStationary.Providers.CaseProvider` использует SQLite для сохранения и загрузки дел, досье и связанных данных стационарной станции.
