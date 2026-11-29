@@ -6,7 +6,8 @@
 
 ## Связанные исходники
 
-- [ConnectionFactory.cs](sources/DbStationary.Data/ConnectionFactory.cs)
+- [ConnectionFactory — source and as-built analysis](sources/DbStationary.Data/ConnectionFactory.md)
+- [Original C# file](sources/DbStationary.Data/ConnectionFactory.cs)
 - [SQLiteCommandEx.cs](sources/DbStationary.Data/SQLiteCommandEx.cs)
 - [SQLiteDataReaderEx.cs](sources/DbStationary.Data/SQLiteDataReaderEx.cs)
 - [SQLiteMaps.cs](sources/DbStationary.Data/SQLiteMaps.cs)
