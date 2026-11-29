@@ -20,6 +20,7 @@
 - [UMMS client и модели персоны](/as-built/umms-client.md)
 - [SQLite Data Access Layer](/as-built/sqlite-data-layer.md)
 - [ConnectionFactory — SQLite connection](/as-built/sources/DbStationary.Data/ConnectionFactory.md)
+- [SQLiteCommandEx — parameter helpers](/as-built/sources/DbStationary.Data/SQLiteCommandEx_Params.md)
 - [OCR и распознавание шрифтов](/as-built/docs/ocr-font-recognition-review.md)
 - [Матрица трассировки](/as-built/traceability.md)
 
