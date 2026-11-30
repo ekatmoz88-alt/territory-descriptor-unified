@@ -47,12 +47,14 @@ p{margin:9px 0}ul,ol{padding-left:23px}li{margin:5px 0}
 .notice{margin:13px 0;padding:12px 14px;border-left:3px solid var(--blue);border-radius:5px;background:var(--blue-soft);color:#42536a}
 .diagram{overflow-x:auto;margin:15px 0;padding:15px;border:1px solid var(--line);border-radius:7px;background:#fff}
 .mermaid{min-width:620px;text-align:center}
-table{width:100%;border-collapse:collapse;margin:13px 0;font-size:12px}
-th,td{padding:10px 11px;border:1px solid var(--line);text-align:left;vertical-align:top}
+.table-wrap{width:100%;max-width:100%;margin:13px 0;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:7px}
+table{width:100%;min-width:760px;border-collapse:collapse;margin:0;font-size:12px;table-layout:auto}
+th,td{padding:10px 11px;border:1px solid var(--line);text-align:left;vertical-align:top;overflow-wrap:anywhere}
 th{background:#f5f8fb;color:#42536a;font-weight:700}
+thead th{position:sticky;top:0;z-index:1}
 footer{margin-top:24px;padding:18px 0;border-top:1px solid var(--line);color:#8793a3;font-size:11px}
 [hidden]{display:none!important}
-@media(max-width:700px){main{padding:28px 16px 40px}.hero{align-items:flex-start;flex-direction:column}.toolbar{position:static}section{padding:17px}.mermaid{min-width:560px}table{display:block;overflow-x:auto}}
+@media(max-width:700px){main{padding:28px 16px 40px}.hero{align-items:flex-start;flex-direction:column}.toolbar{position:static}section{padding:17px}.mermaid{min-width:560px}.table-wrap{margin:12px 0;border-radius:6px}table{min-width:760px;font-size:11px}th,td{padding:9px 10px}}
 </style>
 </head>
 <body>
@@ -309,6 +311,7 @@ footer{margin-top:24px;padding:18px 0;border-top:1px solid var(--line);color:#87
   UMMS_SERVICE --&gt; SERVICE_OPERATIONS</pre></div>
 <p data-en="Operation names are taken from the available API description and source-review notes. Exact SOAP envelopes, namespaces, SOAPAction values, schemas, authentication, error contracts and endpoint details must be verified against the WSDL and approved integration documentation." data-ru="Названия операций взяты из доступного описания API и заметок по анализу исходного кода. Точные SOAP-конверты, пространства имён, SOAPAction, схемы, аутентификация, контракты ошибок и конечные точки необходимо сверить с WSDL и утверждённой документацией интеграции.">UMMS contract note.</p></section>
 <section><h2 data-en="10. Coverage and remaining verification" data-ru="10. Покрытие архитектуры и недостающие подтверждения">10. Coverage and remaining verification</h2>
+<div class="table-wrap" role="region" aria-label="Architecture coverage table" tabindex="0">
 <table>
 <thead><tr><th data-en="System / area" data-ru="Система / область">System / area</th><th data-en="Architecture views included" data-ru="Включённые архитектурные представления">Architecture views included</th><th data-en="Remaining evidence needed" data-ru="Что ещё требуется подтвердить">Remaining evidence needed</th></tr></thead>
 <tbody>
@@ -318,6 +321,7 @@ footer{margin-top:24px;padding:18px 0;border-top:1px solid var(--line);color:#87
 <tr><td>UMMS</td><td data-en="Client/service boundary, SOAP operations, search sequence" data-ru="Граница клиента/сервиса, SOAP-операции, последовательность поиска">Client and SOAP service</td><td data-en="WSDL/XSD, exact service contract, full client source, deployment and security configuration" data-ru="WSDL/XSD, точный контракт сервиса, полный исходный код клиента, конфигурация развёртывания и безопасности">Verification items</td></tr>
 <tr><td data-en="Supplementary systems" data-ru="Дополнительные системы">Supplementary systems</td><td data-en="Separate source notes for ARM PPZ/PVK, AS Passport RF and MSKTs" data-ru="Отдельные заметки об источниках по АРМ ППЗ/ПВК, АС «Паспорт РФ» и МСКЦ">Separate source notes</td><td data-en="Original covers, version/revision, ownership and any actual integration evidence" data-ru="Титульные листы оригиналов, версия/редакция, принадлежность и подтверждение фактических интеграций">Verification items</td></tr>
 </tbody></table>
+</div>
 </section>
 <section><h2 data-en="11. Evidence and change policy" data-ru="11. Политика доказательности и изменений">11. Evidence and change policy</h2>
 <ol>
