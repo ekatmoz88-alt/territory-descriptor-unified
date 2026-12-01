@@ -19,9 +19,9 @@
 - **Documented** — directly stated in the available project documentation or visible in inspected source excerpts.
 - **Derived view** — a logical grouping of documented elements for readability; it is not a recovered deployment configuration.
 - **Not reproduced in the public catalogue** — restricted endpoint paths, internal ownership details and installation-specific topology may be omitted. The underlying systems and their API operations are real; an omitted route or configuration detail is not evidence that the interface did not exist.
-- The 17-module count for legacy application source is mentioned in source materials, but a complete authoritative list of all 17 modules has not been reconstructed. Unknown modules are intentionally not invented.
-- Demonstration Workstation, ARM Demonstration Workstation, R&D “Demo-Workstation” and Dossier Processing Workstation are the same software workstation. Do not model them as separate application boundaries.
-- Supplementary ARM PPZ/PVK, AS Passport RF and MSKTs materials are indexed separately in [Supplementary source systems](../materials/reference-systems/README.md). They are not merged into the diagrams below.
+- The 17-module count for PPO PAK is mentioned in historical source materials. A complete authoritative list of all 17 modules has not been reconstructed; unknown modules are intentionally not invented. The historical label is retained as source context and does not, by itself, establish a separate application boundary.
+- Demonstration Workstation, ARM Demonstration Workstation, R&D “Demo-Workstation” and Dossier Processing Workstation are treated in this catalogue as names for the same software workstation. They must not be modelled as separate application boundaries without evidence of separate implementations.
+- ARM PPZ/PVK operational guidance belongs to the same overall project documentation set but is maintained as a separate supplementary reference area. AS Passport RF and MSKTs materials are also indexed separately in [Supplementary source systems](../materials/reference-systems/README.md). These reference areas are not modelled as core workstation modules without implementation evidence.
 
 ---
 
@@ -32,29 +32,31 @@ flowchart TB
   subgraph ARM["Единый программный комплекс АРМ"]
     POSS["Stationary contour — стационарный контур"]
     POMS["Mobile contour — мобильный контур"]
-    POSHExternal Data Service["Internal integration gateway — внутренний шлюз"]
+    POSH["Internal integration gateway — внутренний шлюз"]
     CIT["«Граждане» — функциональная область"]
     POSS --- POMS
-    POMS --- POSHExternal Data Service
+    POMS --- POSH
     POSS --- CIT
     POMS --- CIT
   end
-  External Integration Service["External Integration Service<br/>внешняя интеграционная система / сервис"]
-  External Data Service["Внешняя ведомственная БД"]
-  SUP["Separate supplementary source tracks:<br/>ARM PPZ/PVK · AS Passport RF · MSKTs"]
-  ORACLE["Independent Independent analytics project project"]
-  ADP["HardwareDemo<br/>separate project"]
-  POSHExternal Data Service <-->|"доступ к External Data Service; протокол требует проверки"| External Data Service
-  ARM -.->|"внешний интеграционный контракт; маршрут требует проверки"| External Integration Service
-  SUP -.->|"дополнительные источники; не включены в модель АРМ"| ARM
-  ORACLE -.->|"отдельный проект; не часть модели АРМ"| ARM
-  ADP -.->|"отдельный проект; интеграция не установлена"| ARM
+
+  EIS["External Integration Service<br/>внешняя интеграционная система / сервис"]
+  EDS["External Data Service<br/>внешняя ведомственная БД"]
+  SUP["Supplementary reference materials:<br/>ARM PPZ/PVK · AS Passport RF · MSKTs"]
+  ANALYTICS["Independent analytics project"]
+  HARDWARE["Separate hardware project"]
+
+  POSH <-->|"доступ к External Data Service; протокол требует проверки"| EDS
+  ARM -.->|"внешний интеграционный контракт; маршрут требует проверки"| EIS
+  SUP -.->|"дополнительные материалы; не включены в модель АРМ"| ARM
+  ANALYTICS -.->|"отдельный проект; не часть модели АРМ"| ARM
+  HARDWARE -.->|"отдельный проект; интеграция не установлена"| ARM
 ```
 
-**Boundary note.** All four names identify one ARM. The three contours shown inside it are internal. External Integration Service and External Data Service are external boundaries. Independent analytics project, HardwareDemo and supplementary source collections remain separate reference projects; no integration with them is established.
+**Boundary note.** All four names identify one ARM. The three contours shown inside it are internal. External Integration Service and External Data Service are external boundaries. The independent analytics project, the separate hardware project and supplementary source collections retain separate project boundaries; no integration with them is established.
 
 
-## 2. Functional-area inventory in historical legacy application source source materials
+## 2. Functional-area inventory in historical PPO PAK source materials
 
 ```mermaid
 flowchart TB
@@ -87,7 +89,7 @@ flowchart TB
 
 ### 3.1 What is established
 
-The historical database overview labelled legacy application source identifies Oracle as the DBMS and reports an inventory of 401 tables grouped by naming prefixes. The physical mapping of this database inventory to the internal contours of the ARM is not established by the reviewed evidence. This is not the separate Independent analytics project project. A separate physical specification lists 381 numbered entries. The two counts belong to different documents and have not been reconciled. This is evidence of database technology and source-specific inventories; it is **not** evidence of Oracle instance topology, physical storage layout, schema ownership, or application deployment.
+The historical database overview labelled legacy application source identifies Oracle as the DBMS and reports an inventory of 401 tables grouped by naming prefixes. The physical mapping of this database inventory to the internal contours of the ARM is not established by the reviewed evidence. This is not the separate independent analytics project. A separate physical specification lists 381 numbered entries. The two counts belong to different documents and have not been reconciled. This is evidence of database technology and source-specific inventories; it is **not** evidence of Oracle instance topology, physical storage layout, schema ownership, or application deployment.
 
 ```mermaid
 flowchart TB
