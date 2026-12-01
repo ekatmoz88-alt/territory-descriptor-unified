@@ -1,19 +1,13 @@
-# Инвентаризация фактической реализации
+# Demonstration Implementation Inventory
 
-| Артефакт | Что подтверждает | Чего не подтверждает |
+This page describes generic implementation evidence for a fictional desktop application.
+
+| Area | Demonstration responsibility | Limitation |
 |---|---|---|
-| `ConnectionFactory.cs` | Создание/получение подключения к SQLite в слое `DbStationary.Data` | Не подтверждает роль ПОШ ВБД, SOAP или сетевой шлюз |
-| `SQLiteCommandEx.cs`, `SQLiteDataReaderEx.cs`, `SQLiteMaps.cs` | Вспомогательные компоненты доступа к данным SQLite | Не подтверждают схему производственной Oracle-БД |
-| `UmmsSearchPersonResultViewModel.cs` | Модель UI результата поиска персоны | Не подтверждает сетевой SOAP-вызов, endpoint или авторизацию |
-| `UmmsPersonViewModel.cs` | Упоминается среди артефактов библиотеки | Текст исходного файла не представлен в текущем публичном дереве; поля и маппинг здесь не реконструируются |
-| `UmmsNp.cs` | Имя файла и вызов `processS2` упоминаются в диагностической трассировке; отдельная HTML-документация описывает генерируемый SOAP proxy | Полный исходный файл не найден в публичном дереве; сведения об операциях сценариев 2–4 в источниках расходятся |
-| `UmmsNpImplService` | Упомянут в итоговом отчёте испытаний | Реализация класса/сервиса в проверенном публичном дереве не найдена |
-| `AddressTypeModel`, `AddressTypeProvider` | Модель типа адреса и ленивое чтение CSV `Dics\dict_rp_ApplicationPlace.csv` | Не подтверждает поведение при ошибках файла и содержимого CSV |
-| `AddressSearchModel`, `AddressSearchViewModel`, `AddressSearchProvider` | Модель и WPF-представление поиска; `GetModels()` возвращает пустую коллекцию | Не подтверждает загрузку готовых результатов или фактический поиск адресов |
-| `AddressSearchControl` | Инициализация типов адресов, стран и корпусов; запуск автодополнения ФИАС при наличии `FiasUrl` | Не подтверждает полный контракт, endpoint и внутреннюю реализацию ФИАС-сервиса |
+| Data access | Opens and manages local database connections | Does not establish a production schema |
+| Query helpers | Executes parameterized queries and reads typed values | Does not expose real table or field names |
+| View models | Represents search results and record details | Does not contain personal records |
+| Integration adapter | Illustrates an abstract SOAP client boundary | Does not publish endpoint or wire-contract details |
+| Document rendering | Describes generic preview and print workflows | Does not include real templates or document numbers |
 
-## Единая архитектурная модель
-
-АРМ ППО «Территория» / АРМ обработки досье / ОКР «Дискриптор-14» / Dossier Processing Workstation — одно программное рабочее место. ПОСС, ПОМС и ПОШ ВБД — его внутренние контуры. «Граждане» — функциональная область АРМ. UMMS (`umms-web`) — внешняя система/сервис.
-
-Соответствие ПОСС ↔ `ModuleStationary`, ПОМС ↔ `ModuleMobile` и ПОШ ВБД ↔ отдельный компонент пока не подтверждено и должно проверяться отдельно.
+All names and examples are synthetic. No source-specific binary names, project codenames, external service identifiers or configuration values are included.
