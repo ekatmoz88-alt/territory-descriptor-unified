@@ -2,9 +2,9 @@
 
 ## Scope and provenance
 
-This page records the supplied user-guide fragment for an ARM PPZ/PVK environment. It is not part of the ARM Descriptor architecture unless an independent primary source establishes that relationship.
+This page records the supplied user-guide fragment for an ARM PPZ/PVK environment. It is one of the reference areas within the same overall project documentation set. Its network and workstation procedures remain a distinct operational scope and must not be merged into another component's runtime architecture without evidence.
 
-The guide refers to a ViPNet Monitor coordinator, a portal, browser behavior, printer/card-reader/web-camera drivers and browser plugins.
+The guide refers to a ViPNet Monitor coordinator, a portal, browser behavior, printer/card-reader/web-camera drivers and browser plugins. This reference material belongs to the same overall project documentation set; it describes a separate operational area, not an independently established software module.
 
 ## Coordinator available, portal unavailable
 
@@ -13,9 +13,9 @@ The historical troubleshooting instruction says to:
 1. Open ViPNet Monitor.
 2. Open the properties of Coordinator #3.
 3. Inspect the **Tunnel** tab.
-4. Check that both portal addresses are configured: `172.111.222.8` and `172.25.254.6`.
+4. Check that both portal addresses are configured: `192.0.2.10` and `192.0.2.11`.
 5. If one or both are missing, add the addresses according to the approved local configuration and save.
-6. Verify the portal address entered in the browser. The guide specifies `http://172.111.222.8`, not HTTPS and not the alternative hostname mentioned in the source.
+6. Verify the portal address entered in the browser. The guide specifies `http://192.0.2.10`, not HTTPS and not the alternative hostname mentioned in the source.
 7. Check whether an unrelated public website opens. If it does not, the guide suggests a browser problem and recommends another or updated browser.
 8. If the portal still does not open, escalate to the network administrator.
 
