@@ -1,20 +1,12 @@
-# ППО «Территория» — база данных, API и исходный код
+# Demonstration Data Model, API and Source Documentation
 
-Дополнительный комплект технической документации по ППО «Территория», сосредоточенный на информационной базе Oracle, предметных модулях учёта, исходном коде и API.
+This section presents a generic relational data model and integration examples for a fictional records-processing application.
 
-АРМ обработки досье — отдельное приложение в составе единого проекта ППО «Территория»; его собственные границы приложения и исполнения сохраняются. Упоминание паспортного учёта отражает предметные модули и данные системы, а не отдельный самостоятельный продукт.
+## Navigation
+- [Demonstration database model](./database/index.md)
+- [Generic source-code architecture](./source-code/index.md)
+- [Demonstration API](./api/index.md)
 
-## Навигация по разделам
+## Publication boundary
 
-- [База данных и модели](./database/index.md) — Структура БД (Oracle), ядро (`CORE_*`), справочники (`DICT_*`), модули (РП, ЗП, Регистрация, Миграция), связи и ER-диаграммы.
-- [Исходный код и модели](./source-code/index.md) — Архитектура проектов (`Umms.*`), основные модули ПО СС/ПО МС, сценарии (№1, USB-обмен), сопоставление моделей кода с таблицами БД.
-- [API эндпоинты](./api/index.md) — Спецификация API (JSON), эндпоинты (лица, документы, миграция, снятие с учета), сверка полей запросов с полями таблиц БД, особенности валидации и отката.
-
-## Общая информация
-
-Информационная база ППО «Территория» предназначена для автоматизации учета граждан, документов, регистрации и миграции. 
-Модель реализована в Oracle, включает 401 таблицу (44 таблицы ядра `CORE_*`, 104 таблицы справочников `DICT_*`, остальные относятся к модулям предметной области).
-
-- **Формат обмена**: JSON (при обмене между сервисами), прямые SQL-запросы к БД (при работе АРМ МС).
-- **Версия API**: 1.0
-- **Оптимистическая блокировка**: Используется поле `VERSION` (NUMBER) во всех таблицах ядра и миграции.
+The public version excludes original system names, agency names, internal package identifiers, production table and endpoint names, real records, document identifiers, MRZ, network parameters and deployment details. All data examples must be synthetic.

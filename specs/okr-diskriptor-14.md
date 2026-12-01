@@ -1,9 +1,9 @@
-# ОКР «Дискриптор-14»
+# Demonstration Application Specification
 
-ОКР «Дискриптор-14» — проектное обозначение единого АРМ, также обозначаемого как АРМ ППО «Территория», АРМ обработки досье и Dossier Processing Workstation.
+This page is a generic entry point for the fictional records-processing application documented in this portfolio.
 
-- [Системное проектирование](docs/01-system-design.md)
-- [Функциональные подсистемы](docs/02-functional-subsystems.md)
-- [Программа и методика испытаний: сводка доступных результатов](../verification/test-report-summary.md)
+- [System design](docs/01-system-design.md)
+- [Functional capabilities](docs/02-functional-subsystems.md)
+- [Verification summary](../verification/test-report-summary.md)
 
-ПОСС, ПОМС и ПОШ ВБД — внутренние контуры этого АРМ. Не отождествлять их без доказательств с `ModuleStationary` и `ModuleMobile`.
+Component labels in public examples are generic. They do not map to internal names or modules of a real project.
