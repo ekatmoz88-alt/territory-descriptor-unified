@@ -86,9 +86,9 @@ The supplied security architecture describes separate trusted stationary and dep
 
 See [Trust Levels and Security Architecture](07-trust-levels-security-architecture.md).
 
-## Separate systems and unrelated source fragments
+## Related project areas and architecture boundaries
 
-The supplied material also contains descriptions of ARM PPZ/PVK browser troubleshooting, the MSKTs well-cementing measurement station, and AS Passport RF. These are not components of ARM Descriptor and are documented separately in the repository's supplementary source-material catalogue. Their appearance in the same source bundle does not establish integration.
+The supplied material also contains operational guidance for ARM PPZ/PVK. It belongs to the same overall project documentation set, but describes a distinct operational/reference area rather than a deployable component of the core workstation architecture. It is therefore documented separately without implying a runtime connection to the stationary, mobile or gateway contours.
 
 ## Evidence limitations
 
