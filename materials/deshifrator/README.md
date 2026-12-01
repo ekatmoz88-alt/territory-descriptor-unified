@@ -1,5 +1,5 @@
-# Legacy entry point — As-Built
+# Implementation Review — Demonstration Documentation
 
-This historical route is retained for compatibility. The canonical documentation is now in [As-Built](#/as-built/).
+This legacy route is retained for navigation compatibility. The public documentation describes a fictional records-processing application and uses generic terminology only.
 
-АРМ ППО «Территория», АРМ обработки досье, ОКР «Дискриптор-14» and Dossier Processing Workstation refer to one software workstation. See the [canonical project overview](../../README.md).
+See the [implementation overview](../../as-built/README.md).
