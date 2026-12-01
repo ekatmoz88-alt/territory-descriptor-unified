@@ -21,7 +21,7 @@
 - **Not reproduced in the public catalogue** — restricted endpoint paths, internal ownership details and installation-specific topology may be omitted. The underlying systems and their API operations are real; an omitted route or configuration detail is not evidence that the interface did not exist.
 - The 17-module count for PPO PAK is mentioned in source materials, but a complete authoritative list of all 17 modules has not been reconstructed. Unknown modules are intentionally not invented.
 - ARM PPO “Territory”, ARM “Deshifrator”, R&D “Diskriptor-14” and Dossier Processing Workstation are the same software workstation. Do not model them as separate application boundaries.
-- Supplementary ARM PPZ/PVK, AS Passport RF and MSKTs materials are indexed separately in [Supplementary source systems](../materials/reference-systems/README.md). They are not merged into the diagrams below.
+- ARM PPZ/PVK operational guidance belongs to the same overall project documentation set but is kept as a separate operational reference area; it is not modeled as a core workstation module without implementation evidence. Other reference collections retain their own source boundaries.
 
 ---
 
@@ -41,7 +41,7 @@ flowchart TB
   end
   UMMS["UMMS<br/>внешняя интеграционная система / сервис"]
   VBD["Внешняя ведомственная БД"]
-  SUP["Separate supplementary source tracks:<br/>ARM PPZ/PVK · AS Passport RF · MSKTs"]
+  SUP["Related project reference area:<br/>ARM PPZ/PVK operational guidance"]
   ORACLE["Independent Oracle DMRS / GLOBAL11 project"]
   ADP["ADP201P4<br/>separate project"]
   POSHVBD <-->|"доступ к ВБД; протокол требует проверки"| VBD
@@ -51,7 +51,7 @@ flowchart TB
   ADP -.->|"отдельный проект; интеграция не установлена"| ARM
 ```
 
-**Boundary note.** All four names identify one ARM. The three contours shown inside it are internal. UMMS and VBD are external boundaries. Oracle DMRS / GLOBAL11, ADP201P4 and supplementary source collections remain separate reference projects; no integration with them is established.
+**Boundary note.** Historical names for the workstation identify the same core ARM within one overall project. The stationary, mobile and gateway contours are internal. UMMS and VBD are external system boundaries. ARM PPZ/PVK is another documented operational area in the same project, but is not merged into the core ARM runtime model. Oracle DMRS / GLOBAL11 and ADP201P4 retain separate project boundaries.
 
 
 ## 2. Functional-area inventory in historical PPO PAK source materials
