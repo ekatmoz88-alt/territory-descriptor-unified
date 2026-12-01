@@ -1,31 +1,14 @@
-# As-Specified — требования и проектные материалы
+# Requirements and Specifications
 
-Раздел содержит исходные требования и спецификации единого программного комплекса АРМ ППО «Территория» / АРМ обработки досье (ОКР «Дискриптор-14»).
+This section contains generic requirements for a fictional records-processing application.
 
-## Источники требований
+## Topics
+- Application purpose and scope
+- Functional capabilities
+- Data exchange concepts
+- User-interface principles
+- Validation and error handling
+- Security and trust-boundary concepts
+- Demonstration test approach
 
-- [Системное проектирование и назначение АРМ](docs/01-system-design.md)
-- [Функциональные подсистемы](docs/02-functional-subsystems.md)
-- [Аппаратное и программное обеспечение](docs/03-hardware-software.md)
-- [Обмен данными](docs/04-data-exchange.md)
-- [Интерфейс мобильной станции](docs/05-mobile-station-ui.md)
-- [Шрифты и печать](docs/06-fonts-and-print.md)
-- [Модель доверия и безопасность](docs/07-trust-levels-security-architecture.md)
-- [Процесс обработки данных](docs/08-data-processing-workflow.md)
-- [Компоненты и оснащение АРМ](docs/09-components-and-workstation-equipment.md)
-- [Спецификация АРМ — архивная точка входа](README.md)
-
-## Идентификация
-
-| Наименование | Роль в документации |
-|---|---|
-| АРМ ППО «Территория» | Основное/историческое наименование программного комплекса |
-| АРМ обработки досье | Наименование рабочего места в проектных и эксплуатационных материалах |
-| ОКР «Дискриптор-14» | Наименование опытно-конструкторской работы |
-| Dossier Processing Workstation | Англоязычное обозначение того же АРМ |
-
-ПОСС, ПОМС и ПОШ ВБД — внутренние контуры одного АРМ. Их нельзя автоматически отождествлять с программными сборками `ModuleStationary` и `ModuleMobile` без отдельной трассировки по исходникам и спецификациям.
-
-## Методика испытаний
-
-Сводка результатов и матрица ТЗ–МИ–реализация вынесены в [Verification](../verification/test-report-summary.md). Доступные источники не дают основания считать, что все редакции ПМИ или все первичные протоколы представлены в публичном репозитории.
+All source-specific names, organization references, internal module labels, operational identifiers and original project titles are excluded from this public version. Examples must use synthetic data only.
