@@ -50,7 +50,7 @@ INSERT INTO address_registration (person_id, reg_type, date_from, date_to, count
 (2, 'По месту жительства', '1992-12-02', '2013-11-11', 'Россия', 'Город 1', 'Город 1', 'Улица 1', '1/28', '47', '000000 Тестовый регион, город 1, Город 1, Улица 1, дом 1/28, кв. 47');
 
 INSERT INTO dossier_signal (person_id, entity_type, entity_id, period_from, signal_type, message, content) VALUES
-(2, 'DOCUMENT', 201, '2013-06-27', 'Утрата документа', 'Тестовый документ 0000 000000 числится утраченным', 'Тестовое заявление об утрате документа от 27.06.2013');
+(2, 'DOCUMENT', 201, '2013-06-27', 'Утрата документа', 'Тестовый документ 9999 123456 числится утраченным', 'Тестовое заявление об утрате документа от 27.06.2013');
 
 -- Досье №3: Персона 3
 INSERT INTO person (id, external_ir_id, last_name, first_name, middle_name, gender, birth_date, birth_country, birth_place, citizenship, inn, is_hidden, vbd_export_date, need_external_sync)
