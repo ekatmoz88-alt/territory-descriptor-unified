@@ -17,7 +17,7 @@ VALUES (1, 100001, 'Персона1', 'Тест', 'Тестович', 'M', '0000
 INSERT INTO document (id, person_id, doc_type_id, series, number, issue_date, actual_issue_date, valid_from, department_id, dept_code, issued_by_full, application_place, reason_id, status, is_first_doc, has_mrz, mrz_line_1, mrz_line_2, executor_name)
 VALUES
 (101, 1, 2, '0000', '000000', '2005-09-16', '2005-09-16', '2005-09-16', NULL, NULL, 'Тестовое подразделение № 1', 'Тестовое подразделение № 1', NULL, 'Недействительный', FALSE, FALSE, NULL, NULL, 'system_account'),
-(102, 1, 1, '0000', '000000', '2013-04-10', '2013-04-12', '2013-04-12', 1, '000-001', 'Тестовое подразделение № 2', 'Тестовое подразделение № 2', 1, 'Действительный', TRUE, TRUE, 'P<RUSPERSON<<TEST<PERSON1<<<<<<<<<<<<<<<<<<<', '0000000000RUS9001011M3001019<<<<<<<<<<<<<<07', 'system_account');
+(102, 1, 1, '0000', '000000', '2013-04-10', '2013-04-12', '2013-04-12', 1, '000-001', 'Тестовое подразделение № 2', 'Тестовое подразделение № 2', 1, 'Действительный', TRUE, TRUE, 'P<RUSPERSON<<TEST<PERSON1<<<<<<<<<<<<<<<<<<<', '0000000000RUS9001011M3001019<<<<<<<<<<<<<<06', 'system_account');
 
 INSERT INTO document_operation (document_id, operation_date, operation_name) VALUES
 (102, '2013-04-10', 'Подача заявления и принятие решения'),
@@ -42,8 +42,8 @@ VALUES (2, 100002, 'Персона2', 'Тест', 'Тестович', 'M', '1991
 INSERT INTO document (id, person_id, doc_type_id, series, number, issue_date, actual_issue_date, valid_from, valid_to, department_id, dept_code, issued_by_full, application_place, reason_id, status, is_first_doc, has_mrz, mrz_line_1, mrz_line_2, executor_name)
 VALUES
 (201, 2, 1, '0000', '000000', '2003-09-16', '2003-09-16', '2003-09-16', '2013-06-27', 2, '000-002', 'Тестовое подразделение № 3', 'Тестовое подразделение № 3', NULL, 'Утерян', TRUE, FALSE, NULL, NULL, 'system_account'),
-(202, 2, 1, '0000', '000000', '2013-06-27', '2013-07-01', '2013-07-01', '2014-11-19', 2, '000-003', 'Тестовое подразделение № 3', 'Тестовое подразделение № 3', 2, 'Недействительный', FALSE, TRUE, 'P<RUSPERSON<<TEST<PERSON1<<<<<<<<<<<<<<<<<<<', '0000000000RUS9001011M3001019<<<<<<<<<<<<<<07', 'system_account'),
-(203, 2, 1, '0000', '000000', '2014-11-19', '2014-11-19', '2014-11-19', NULL, 3, '000-005', 'Тестовое подразделение № 4', 'Тестовое подразделение № 4', 3, 'Действительный', FALSE, TRUE, 'P<RUSPERSON<<TEST<PERSON1<<<<<<<<<<<<<<<<<<<', '0000000000RUS9001011M3001019<<<<<<<<<<<<<<07', 'user_role_1');
+(202, 2, 1, '0000', '000000', '2013-06-27', '2013-07-01', '2013-07-01', '2014-11-19', 2, '000-003', 'Тестовое подразделение № 3', 'Тестовое подразделение № 3', 2, 'Недействительный', FALSE, TRUE, 'P<RUSPERSON<<TEST<PERSON1<<<<<<<<<<<<<<<<<<<', '0000000000RUS9001011M3001019<<<<<<<<<<<<<<06', 'system_account'),
+(203, 2, 1, '0000', '000000', '2014-11-19', '2014-11-19', '2014-11-19', NULL, 3, '000-005', 'Тестовое подразделение № 4', 'Тестовое подразделение № 4', 3, 'Действительный', FALSE, TRUE, 'P<RUSPERSON<<TEST<PERSON1<<<<<<<<<<<<<<<<<<<', '0000000000RUS9001011M3001019<<<<<<<<<<<<<<06', 'user_role_1');
 
 INSERT INTO address_registration (person_id, reg_type, date_from, date_to, country, region, city, street, house, flat, full_address) VALUES
 (2, 'По месту жительства', '1992-12-02', '2013-11-11', 'Россия', 'Город 1', 'Город 1', 'Улица 1', '1/28', '47', '000000 Тестовый регион, город 1, Город 1, Улица 1, дом 1/28, кв. 47'),
