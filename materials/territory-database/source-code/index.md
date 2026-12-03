@@ -34,8 +34,8 @@
 | `UmmsCaseModel` | `CORE_CASE`, `CORE_PERSON_CASE` | Дело + связь лица с делом |
 | `UmmsAddressModel` | `CORE_ADDRESS`, `CORE_PERSON_ADDRESS` | Адрес + привязка адреса к лицу |
 | `CountryModel` | `DICT_COUNTRY` | Справочник стран |
-| `UmmsOrgModel` | `CORE_ORGANIZATION` | Организации / исполнительные подразделения (в исходных материалах также обозначены как УФМС) |
-| `UmmsPaymentModel` | `CORE_PAYMENT` | Платежи |
+| `UmmsOrgModel` | `CORE_ORG_STATE`, `CORE_ORG_DATADOCUMENT` *(и `ORGANIZATION` вне `CORE_*`)* | Состояния и реквизиты организаций / исполнительных подразделений (таблицы `CORE_ORGANIZATION` в схеме БД нет) |
+| `UmmsPaymentModel` | `CORE_PAYDOC` *(и `CORE_PAYDOC_CHARGE`, `CORE_PAYDOC_EXPENSE`)* | Платёжные документы и операции (таблицы `CORE_PAYMENT` в схеме БД нет) |
 
 ### Common.Data.Providers → Запросы к БД
 
@@ -56,5 +56,5 @@
 
 ## Architecture maps
 
-- [PPO Territory component architecture](../architecture/component-maps.md#2-ppo-territory--software-component-architecture)
-- [PPO Territory data and module architecture](../architecture/README.md#2-ppo-territory--functional-module-map)
+- [PPO Territory component architecture](../../architecture/component-maps.md#2-ppo-territory--software-component-architecture)
+- [PPO Territory data and module architecture](../../architecture/architecture.html)

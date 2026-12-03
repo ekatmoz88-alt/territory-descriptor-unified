@@ -28,14 +28,14 @@
 | Поле в API (JSON) | Таблица БД | Поле в БД | Тип в БД | Обяз. | Примечание |
 |---|---|---|---|---|---|
 | `personId` | `CORE_PERSON` | `ID` | NUMBER | ✓ | Идентификатор лица |
-| `firstName` | `CORE_PERSONDATA` | `FIRSTNAME` | VARCHAR2(100) | ✓ | Имя |
-| `lastName` | `CORE_PERSONDATA` | `LASTNAME` | VARCHAR2(200) | ✓ | Фамилия |
-| `middleName` | `CORE_PERSONDATA` | `MIDDLENAME` | VARCHAR2(100) | | Отчество |
-| `birthDate` | `CORE_PERSONDATA` | `BIRTHDATE` | DATE | | Дата рождения |
-| `documentType` | `CORE_DOCUMENT` | `DOCUMENTTYPE_ID` | NUMBER | ✓ | FK на `DICT_DOCUMENT_TYPE` |
-| `docSeries` | `CORE_DOCUMENT` | `DOCUMENTSERIES` | VARCHAR2(30) | | Серия |
-| `docNumber` | `CORE_DOCUMENT` | `DOCUMENTNUMBER` | VARCHAR2(50) | ✓ | Номер |
-| `issueDate` | `CORE_DOCUMENT` | `DOCUMENTISSUEDDATE` | DATE | ✓ | Дата выдачи |
+| `firstName` | `CORE_PERSONDATA` | `FIRST_NAME` *(в PDF 2014: `FIRST_НАЗВАНИЕ`)* | VARCHAR2(100) | ✓ | Имя (в DTO C#: `FirstName`) |
+| `lastName` | `CORE_PERSONDATA` | `LAST_NAME` *(в PDF 2014: `LAST_НАЗВАНИЕ`)* | VARCHAR2(200) | ✓ | Фамилия (в DTO C#: `LastName`) |
+| `middleName` | `CORE_PERSONDATA` | `MIDDLE_NAME` *(в PDF 2014: `MIDDLE_НАЗВАНИЕ`)* | VARCHAR2(100) | | Отчество (в DTO C#: `MiddleName`) |
+| `birthDate` | `CORE_PERSONDATA` | `BIRTH_DATE` | DATE | | Дата рождения (в DTO C#: `BirthDate`) |
+| `documentType` | `CORE_DOCUMENT` | `TYPE_ID` | NUMBER(10) | ✓ | Тип документа (FK на справочник типов документов) |
+| `docSeries` | `CORE_DOCUMENT` | `SERIES` | VARCHAR2(100) | | Серия документа |
+| `docNumber` | `CORE_DOCUMENT` | `DOCNO` | VARCHAR2(100) | ✓ | Номер документа |
+| `issueDate` | `CORE_DOCUMENT` | `DATE_ISSUED` | DATE | ✓ | Дата выдачи документа |
 | `caseId` | `CORE_CASE` | `ID` | NUMBER | ✓ | Привязка к делу |
 
 ### Операция: `createLabourMigReport` (Форма ИР / Миграция)
@@ -63,9 +63,9 @@
 | `noticeNumber` | `MIG_UNREG_DATA` | `NOTICENUMBER` | VARCHAR2(250) | | Номер уведомления |
 
 ## Особенности и валидация
-1. **Оптимистическая блокировка**: Все таблицы ядра и миграции содержат поле `VERSION` (NUMBER). При вызове API обновления обязательно передается текущий `version` для предотвращения конфликтов.
+1. **Оптимистическая блокировка**: Поле `VERSION` (`NUMBER`) присутствует не во всех таблицах (по спецификации 2014 г. — в 20 из 44 таблиц ядра `CORE_*`, в частности в `CORE_PERSON`, `CORE_PERSONDATA`, `CORE_DOCUMENT`, `CORE_CASE`, и отсутствует в 24 таблицах связей/статусов). При обновлении версионируемых сущностей передаётся текущий `version`.
 2. **Откат транзакций**: Операция отката (`RollbackScenario1`) не несет полезной нагрузки в JSON (пустой объект), фактический откат происходит через хранимые процедуры/триггеры БД по `caseId`.
-3. **Справочники**: При создании лица/документа поля типа `DOCUMENTTYPE_ID`, `CITIZENSHIP_ID` в БД ожидают числовые ID, в то время как в API могут передаваться строковые коды (конвертация происходит на уровне `Common.Data.Providers`).
+3. **Справочники**: При создании лица/документа поля типа `TYPE_ID` (`CORE_DOCUMENT`), `CITIZENSHIP_ID` в БД ожидают числовые ID, в то время как в API могут передаваться строковые коды (конвертация происходит на уровне `Common.Data.Providers`).
 
 
 ## Additional operational context and source-level operations
