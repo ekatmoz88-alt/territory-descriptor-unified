@@ -1,66 +1,14 @@
 <!doctype html>
 <html lang="ru">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Territory System Explorer</title>
-<style>
-:root{--bg:#0b1020;--panel:#121a2d;--panel2:#18233a;--line:#283653;--text:#e8eefb;--muted:#9aabc7;--blue:#79a9ff;--green:#73d6b0;--amber:#f2c879;--red:#f18d96}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0,#172746 0,transparent 35%),var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,sans-serif}
-header{padding:28px max(22px,calc((100vw - 1180px)/2));border-bottom:1px solid var(--line);background:#0b1020dd;position:sticky;top:0;z-index:3;backdrop-filter:blur(12px)}
-.eyebrow{color:var(--green);font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:700}
-h1{font-size:clamp(25px,4vw,38px);margin:7px 0 4px;letter-spacing:-.04em}header p{color:var(--muted);margin:0;max-width:760px}
-main{max-width:1180px;margin:26px auto;padding:0 22px 60px}.toolbar{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:20px}
-input,select{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;color:var(--text);font:inherit}input{flex:1;min-width:220px}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.tab{border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:9px 13px;border-radius:9px;cursor:pointer}.tab.active{color:var(--text);border-color:var(--blue);background:#1b3153}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:14px}.card{background:linear-gradient(145deg,var(--panel),#10182a);border:1px solid var(--line);border-radius:15px;padding:18px;min-height:170px}.card h3{margin:8px 0 6px;font-size:17px}.card p{margin:0;color:var(--muted);font-size:13px}.tag{display:inline-block;font-size:10px;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--line);border-radius:20px;padding:4px 8px;color:var(--green)}
-.status{font-size:11px;color:var(--amber);margin-top:13px}.status.confirmed{color:var(--green)}.section-title{display:flex;justify-content:space-between;align-items:end;margin:28px 0 12px}.section-title h2{margin:0;font-size:20px}.section-title span{color:var(--muted);font-size:12px}
-.diagram{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:10px;align-items:center;margin:15px 0 22px}.node{padding:16px 10px;text-align:center;border:1px solid var(--line);border-radius:12px;background:var(--panel2)}.node b{display:block}.node small{color:var(--muted)}.arrow{color:var(--blue);font-size:23px}
-.list{display:grid;gap:8px}.item{padding:13px 15px;border:1px solid var(--line);border-radius:10px;background:var(--panel);display:flex;justify-content:space-between;gap:15px}.item small{color:var(--muted)}a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
-.note{border-left:3px solid var(--amber);padding:12px 15px;background:#201e1a;border-radius:0 10px 10px 0;color:#e8d8b8;font-size:13px;margin:18px 0}
-.empty{color:var(--muted);padding:30px;text-align:center;border:1px dashed var(--line);border-radius:12px}
-footer{color:var(--muted);font-size:12px;margin-top:30px;border-top:1px solid var(--line);padding-top:18px}
-@media(max-width:650px){header{position:static}.diagram{grid-template-columns:1fr}.arrow{transform:rotate(90deg);text-align:center}.item{display:block}.item small{display:block;margin-top:4px}}
-</style></head>
-<body>
-<header><div class="eyebrow">Reverse engineering workspace</div><h1>Territory System Explorer</h1><p>Интерактивная карта документации комплекса обработки документов. Показывает известные компоненты, интеграции и доказательства — без выдумывания отсутствующих связей.</p></header>
-<main>
-<div class="toolbar"><input id="search" placeholder="Поиск по модулям, API, данным и сценариям…"><select id="kind"><option value="all">Все категории</option><option value="module">Модули</option><option value="integration">Интеграции</option><option value="data">Данные</option><option value="scenario">Сценарии</option><option value="evidence">Доказательства</option></select></div>
-<div class="section-title"><h2>Карта контуров</h2><span>Логическая навигация · не схема развёртывания</span></div>
-<div class="diagram">
-<div class="node"><b>Стационарный контур</b><small>Рабочее место обработки</small></div><div class="arrow">⇄</div>
-<div class="node"><b>Мобильный контур</b><small>Поиск и обмен досье</small></div><div class="arrow">⇄</div>
-<div class="node"><b>Шлюзовой контур</b><small>Ведомственная интеграция</small></div>
-</div>
-<div class="note"><b>Граница достоверности.</b> Эта карта отражает разделение контуров, зафиксированное в документации. Точные сетевые связи, топология и соответствие старых названий модулей требуют отдельного подтверждения.</div>
-<div class="section-title"><h2 id="heading">Каталог системы</h2><span id="count"></span></div>
-<div class="tabs"><button class="tab active" data-tab="all">Обзор</button><button class="tab" data-tab="module">Модули</button><button class="tab" data-tab="integration">Интеграции</button><button class="tab" data-tab="data">Данные</button><button class="tab" data-tab="scenario">Сценарии</button><button class="tab" data-tab="evidence">Доказательства</button></div>
-<div class="grid" id="cards"></div>
-<div class="section-title"><h2>Правила чтения</h2></div>
-<div class="list">
-<div class="item"><div><b>Подтверждено</b><br><small>Есть прямое свидетельство в исходнике, спецификации или логе.</small></div><span class="tag">Confirmed</span></div>
-<div class="item"><div><b>Частично подтверждено</b><br><small>Известна часть поведения, но нет полного контракта или успешного результата.</small></div><span class="tag">Partial</span></div>
-<div class="item"><div><b>Требует проверки</b><br><small>Связь или назначение нельзя считать установленным фактом.</small></div><span class="tag">Unverified</span></div>
-</div>
-<footer>Prototype · Territory documentation explorer · Не является оригинальной ППО «Территория» и не подключается к ведомственным системам. Исходные материалы остаются в приватном архиве; здесь размещаются только безопасные структурированные сведения.</footer>
-</main>
-<script>
-const entries=[
-{kind:'module',name:'Стационарный контур',desc:'Рабочее место обработки и редактирования досье. В исходниках встречается ModuleStationary; его соответствие историческим названиям требует проверки.',status:'Частично подтверждено',level:'partial'},
-{kind:'module',name:'Мобильный контур',desc:'Мобильная часть приложения. В документации описан как контур поиска и обмена досье.',status:'Подтверждено документацией',level:'confirmed'},
-{kind:'module',name:'Шлюзовой контур',desc:'Отдельная внутренняя область взаимодействия с внешней ведомственной базой. Не смешивать с мобильным и стационарным контурами.',status:'Подтверждено документацией',level:'confirmed'},
-{kind:'integration',name:'UMMS SOAP · UmmsNpImplService',desc:'Отдельный SOAP-клиент .NET с 9 подтверждёнными операциями, включая поиск, получение сведений и операции с документами.',status:'Подтверждено C# proxy',level:'confirmed'},
-{kind:'integration',name:'UMMS SOAP · NpWSService',desc:'Исторический клиент из журнала 2014 года: authorize, processS2, rollbackS3, getDocumentDetail. Его контракт не восстановлен полностью.',status:'Частично подтверждено логами',level:'partial'},
-{kind:'data',name:'Модель данных',desc:'В документации есть отдельное представление реконструированной модели. Логическую модель нельзя автоматически считать физической схемой промышленной БД.',status:'Требует сверки с исходными БД',level:'partial'},
-{kind:'scenario',name:'Поиск досье',desc:'Историческая цепочка вызовов проходит через StartSearchCommand → GetDossiers → SearchPerson → Authorize.',status:'Подтверждено журналом вызовов',level:'confirmed'},
-{kind:'scenario',name:'Сценарий processS2',desc:'Сервер вернул SOAP Fault с бизнес-ошибкой о причине замены документа и неизменённых новых данных. Успех операции не подтверждён.',status:'Подтверждена ошибка, не успех',level:'confirmed'},
-{kind:'scenario',name:'Откат rollbackS3',desc:'В журнале зафиксирована ошибка проверки XML: элемент series встретился там, где ожидался core:user или core:type.',status:'Подтверждена ошибка XML',level:'confirmed'},
-{kind:'evidence',name:'C# proxy: UmmsNpImplService',desc:'Подтверждает binding, namespaces, endpoint по умолчанию и состав 9 операций. Значение endpoint не доказывает доступность сервера.',status:'Прямое свидетельство исходника',level:'confirmed'},
-{kind:'evidence',name:'UmmsLog.txt · 19.11.2014',desc:'Подтверждает SOAP Fault, транспортные ошибки и ошибки XML validation. Не доказывает успешное выполнение бизнес-операций.',status:'Прямое свидетельство журнала',level:'confirmed'},
-{kind:'evidence',name:'Пределы реконструкции',desc:'Точные связи компонентов, физическая топология и полные контракты старого NpWSService пока не установлены.',status:'Открытые вопросы',level:'partial'}
-];
-let active='all';
-const cards=document.getElementById('cards'),search=document.getElementById('search'),kind=document.getElementById('kind');
-function render(){const q=search.value.toLowerCase();const k=kind.value;const rows=entries.filter(x=>(active==='all'||x.kind===active)&&(k==='all'||x.kind===k)&&(x.name+' '+x.desc+' '+x.status).toLowerCase().includes(q));document.getElementById('count').textContent=rows.length+' элементов';cards.innerHTML=rows.length?rows.map(x=>'<article class="card"><span class="tag">'+x.kind+'</span><h3>'+x.name+'</h3><p>'+x.desc+'</p><div class="status '+(x.level==='confirmed'?'confirmed':'')+'">'+x.status+'</div></article>').join(''):'<div class="empty">Ничего не найдено. Измени поисковый запрос.</div>'}
-document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');active=b.dataset.tab;render()}));
-search.addEventListener('input',render);kind.addEventListener('change',render);render();
-</script></body></html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#090e19" />
+    <meta name="description" content="Интерактивный обозреватель технической документации и подтверждённых сведений о комплексе Territory." />
+    <title>Territory System Explorer</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/territory-descriptor-unified/explorer/src/main.tsx"></script>
+  </body>
+</html>
