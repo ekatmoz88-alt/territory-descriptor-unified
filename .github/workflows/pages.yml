@@ -1,4 +1,4 @@
-name: Publish documentation hub to GitHub Pages
+name: Publish documentation hub and Vite Explorer to GitHub Pages
 
 on:
   push:
@@ -21,12 +21,27 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: explorer/package.json
+
+      - name: Install Explorer dependencies
+        working-directory: explorer
+        run: npm install
+
+      - name: Build Vite Explorer
+        working-directory: explorer
+        run: npm run build
+
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
         with:
           enablement: true
 
-      - name: Prepare static documentation
+      - name: Prepare documentation site
         run: |
           mkdir -p _site
           rsync -a \
@@ -34,6 +49,12 @@ jobs:
             --exclude='.github/' \
             --exclude='_site/' \
             --exclude='node_modules/' \
+            --exclude='explorer/src/' \
+            --exclude='explorer/dist/' \
+            --exclude='explorer/*.ts' \
+            --exclude='explorer/package*.json' \
+            --exclude='explorer/tsconfig*.json' \
+            --exclude='explorer/.gitignore' \
             --exclude='*.pdf' \
             --exclude='*.odg' \
             --exclude='*.wmf' \
@@ -41,6 +62,8 @@ jobs:
             --exclude='*.ODG' \
             --exclude='*.WMF' \
             ./ _site/
+          mkdir -p _site/explorer
+          cp -a explorer/dist/. _site/explorer/
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
