@@ -154,9 +154,9 @@ function App() {
   return (
     <div className="app-shell">
       <header className="topbar">
-        <a className="brand" href="#top" aria-label="Territory System Explorer">
-          <span className="brand-mark">T</span>
-          <span>Territory <b>Explorer</b></span>
+        <a className="brand" href="#top" aria-label="Комплекс обработки документов — Explorer">
+          <span className="brand-mark">К</span>
+          <span>Комплекс обработки документов <b>Explorer</b></span>
         </a>
         <span className="topbar-note">DOCUMENTATION WORKSPACE / PROTOTYPE</span>
       </header>
@@ -164,10 +164,10 @@ function App() {
       <main id="top">
         <section className="hero">
           <div className="eyebrow"><span className="pulse" /> SYSTEM KNOWLEDGE BASE</div>
-          <h1>Territory System<br /><span>Explorer</span></h1>
+          <h1>Комплекс обработки<br /><span>документов</span></h1>
           <p className="hero-copy">
-            Интерактивная карта компонентов, интеграций, данных и сценариев.
-            Здесь отдельно показано, что подтверждено источниками, а что пока требует проверки.
+            Обозреватель архитектуры и документации рабочего комплекса обработки досье.
+            Внутренние контуры и внешние системные границы показаны раздельно.
           </p>
           <div className="hero-meta">
             <span>REVERSE ENGINEERING</span><i /> <span>AS-BUILT KNOWLEDGE</span><i /> <span>RU</span>
@@ -183,26 +183,22 @@ function App() {
 
         <section className="section">
           <div className="section-heading">
-            <div><div className="eyebrow">01 / LOGICAL VIEW</div><h2>Карта контуров</h2></div>
-            <span className="section-caption">Логическое представление · не deployment topology</span>
+            <div><div className="eyebrow">01 / LOGICAL VIEW</div><h2>Границы комплекса</h2></div>
+            <span className="section-caption">Логическая модель · не схема развёртывания</span>
           </div>
-          <div className="architecture">
-            <div className="architecture-node">
-              <span className="node-index">AREA 01</span><span className="node-icon">▦</span>
-              <h3>Стационарный</h3><p>Обработка и редактирование досье</p>
-            </div>
-            <div className="connection"><span>⇄</span><small>границы связей уточняются</small></div>
-            <div className="architecture-node active-node">
-              <span className="node-index">AREA 02</span><span className="node-icon">⌘</span>
-              <h3>Мобильный</h3><p>Поиск и обмен данными</p>
-            </div>
-            <div className="connection"><span>⇄</span><small>внешняя интеграция</small></div>
-            <div className="architecture-node">
-              <span className="node-index">AREA 03</span><span className="node-icon">⇥</span>
-              <h3>Шлюзовой</h3><p>Взаимодействие с ведомственной БД</p>
+          <div className="system-boundary">
+            <div className="boundary-heading"><span>INTERNAL SYSTEM BOUNDARY</span><b>Рабочая станция обработки досье</b></div>
+            <div className="architecture">
+              <div className="architecture-node"><span className="node-index">AREA 01</span><span className="node-icon">▦</span><h3>Стационарный контур</h3><p>Обработка и редактирование досье</p></div>
+              <div className="architecture-node active-node"><span className="node-index">AREA 02</span><span className="node-icon">⌘</span><h3>Мобильный контур</h3><p>Поиск и обмен досье</p></div>
+              <div className="architecture-node"><span className="node-index">AREA 03</span><span className="node-icon">⇥</span><h3>Шлюзовой контур</h3><p>Взаимодействие с внешней ведомственной БД</p></div>
             </div>
           </div>
-          <div className="notice"><span className="notice-icon">i</span><p><b>Важно:</b> схема нужна для навигации по документации. Она не утверждает точные сетевые соединения, размещение серверов или полный маршрут данных.</p></div>
+          <div className="external-boundaries">
+            <div className="external-node"><span className="node-index">EXTERNAL SYSTEM 01</span><h3>External Integration Service</h3><p>Внешняя интеграционная система или сервис</p></div>
+            <div className="external-node"><span className="node-index">EXTERNAL SYSTEM 02</span><h3>External Data Service</h3><p>Внешняя ведомственная база данных</p></div>
+          </div>
+          <div className="notice"><span className="notice-icon">i</span><p><b>Важно:</b> внешние системы показаны как отдельные границы. Линии взаимодействия намеренно не нарисованы: точные маршруты и протоколы для всех связей пока не подтверждены.</p></div>
         </section>
 
         <section className="section catalog-section">
@@ -241,7 +237,7 @@ function App() {
         </section>
 
         <footer>
-          <div className="footer-brand"><span className="brand-mark">T</span><b>Territory System Explorer</b></div>
+          <div className="footer-brand"><span className="brand-mark">К</span><b>Комплекс обработки документов · Explorer</b></div>
           <p>Самостоятельный исследовательский прототип. Не является оригинальной ППО «Территория» и не подключается к ведомственным системам.</p>
           <p className="footer-small">Публичная версия содержит только структурированные безопасные сведения. Первичные исходники и внутренние материалы остаются в приватном архиве.</p>
         </footer>
