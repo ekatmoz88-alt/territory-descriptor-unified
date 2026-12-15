@@ -40,7 +40,11 @@ ModuleMobile.exe.config содержит настройки:
 
 Клиентский GetUmmsServiceUrl() берёт сохранённую настройку и добавляет SOAP-путь /umms-web/soap/integration/np?wsdl, если URL не был переопределён внутри объекта клиента.
 
-Фактические адреса окружений в публичной документации не приводятся. Наличие URL в конфигурации подтверждает настройку клиента, но не доступность сервера и не успешное выполнение запроса.\n\n### ФИАС: подтверждённый HTTP-вызов\n\nВ `Common.Wpf.dll` `AddressSearchControl` передаёт `FiasUrl` в `FiasClient.GetResult()`. `FiasClient` формирует поисковый URL для endpoint адресных объектов, создаёт `HttpWebRequest`, задаёт метод `POST`, заголовки `ContentType: text/xml` и `Accept: application/xml`, отправляет запрос и читает ответ через `GetResponse()`. Следовательно, ФИАС — не только сохранённая настройка: в клиентском коде есть реальный путь HTTP-поиска адресов. Это подтверждает реализацию вызова, но не успешную доступность конкретного сервера во время исследования.
+Фактические адреса окружений в публичной документации не приводятся. Наличие URL в конфигурации подтверждает настройку клиента, но не доступность сервера и не успешное выполнение запроса.
+
+### ФИАС: подтверждённый HTTP-вызов
+
+В `Common.Wpf.dll` `AddressSearchControl` передаёт `FiasUrl` в `FiasClient.GetResult()`. `FiasClient` формирует поисковый URL для endpoint адресных объектов, создаёт `HttpWebRequest`, задаёт метод `POST`, заголовки `ContentType: text/xml` и `Accept: application/xml`, отправляет запрос и читает ответ через `GetResponse()`. Следовательно, ФИАС — не только сохранённая настройка: в клиентском коде есть реальный путь HTTP-поиска адресов. Это подтверждает реализацию вызова, но не успешную доступность конкретного сервера во время исследования.
 
 ## 3. Клиент UMMS и SOAP-вызовы
 
@@ -135,7 +139,13 @@ SecurityProvider выполняет локальные операции над �
 4. XML записывается в datsynch.umms на съёмном носителе.
 5. При определённом условии обработчик очищает импортированную коллекцию и вызывает DeleteFileExportUmms() для удаления файла входного обмена datchanges.umms.
 
-Таким образом, для этих двух потоков подтверждён файловый обмен через съёмный носитель. Этот путь сам по себе не доказывает постоянное сетевое соединение между стационарным и мобильным модулями.\n\n### Чтение и запись XML\n\n`WriteToStream()` возвращает `MemoryStream` в начало, читает его как текст и записывает через `StreamWriter`. До этого `XmlSerializer` сериализует объект в `MemoryStream`. `ReadModel()` читает весь входной поток в строку и передаёт её `XmlSerializer.Deserialize()`. В этой цепочке не обнаружено преобразования XML в шифротекст или обратной расшифровки.\n\nДля отдельного потока `dat.umms` метод `TransferExport()` также помещает `CaseModel` и `Pwd` в `TransferModel`, сериализует модель через `XmlSerializer` и вызывает тот же `WriteToStream()`. Поэтому вывод о текстовой XML-записи относится и к `dat.umms` в проверенной реализации.
+Таким образом, для этих двух потоков подтверждён файловый обмен через съёмный носитель. Этот путь сам по себе не доказывает постоянное сетевое соединение между стационарным и мобильным модулями.
+
+### Чтение и запись XML
+
+`WriteToStream()` возвращает `MemoryStream` в начало, читает его как текст и записывает через `StreamWriter`. До этого `XmlSerializer` сериализует объект в `MemoryStream`. `ReadModel()` читает весь входной поток в строку и передаёт её `XmlSerializer.Deserialize()`. В этой цепочке не обнаружено преобразования XML в шифротекст или обратной расшифровки.
+
+Для отдельного потока `dat.umms` метод `TransferExport()` также помещает `CaseModel` и `Pwd` в `TransferModel`, сериализует модель через `XmlSerializer` и вызывает тот же `WriteToStream()`. Поэтому вывод о текстовой XML-записи относится и к `dat.umms` в проверенной реализации.
 
 ### Шифрование файлов
 
@@ -152,7 +162,8 @@ StringCipher в Common.dll реализует методы Encrypt и Decrypt с
 | Состав клиентских сборок и основные классы | Подтверждено комплектом 1.40 и декомпиляцией |
 | Локальная БД пользователей/ролей/журнала | Подтверждено DDL и проверкой файла ModuleMobile.db3 |
 | Хранение рабочих досье в ModuleMobile.db3 | Не обнаружено |
-| Клиентские SOAP-операции и вызовы | Подтверждено proxy и кодом Service |\n| HTTP-поиск ФИАС | Подтверждён вызов из AddressSearchControl через FiasClient и HttpWebRequest POST |
+| Клиентские SOAP-операции и вызовы | Подтверждено proxy и кодом Service |
+| HTTP-поиск ФИАС | Подтверждён вызов из AddressSearchControl через FiasClient и HttpWebRequest POST |
 | Чтение сертификата и вызов authorize | Подтверждено кодом |
 | Файловые потоки dat.umms, datchanges.umms и datsynch.umms | Подтверждены кодом TransferManager; сериализация/запись XML проверена |
 | Проверка пароля при чтении входного файла | Подтверждено кодом |
@@ -169,7 +180,8 @@ StringCipher в Common.dll реализует методы Encrypt и Decrypt с
 
 - ModuleMobile.exe: ModuleMobile.UmmsClient.Service, MainWindow, LoadMmCommandOnExecuted, ExportToUmmsCommandOnExecuted;
 - Umms.dll: NpWSService и SOAP DTO;
-- Common.dll: TransferManager, StringCipher;\n- Common.Wpf.dll: AddressSearchControl, FiasClient (HTTP POST);
+- Common.dll: TransferManager, StringCipher;
+- Common.Wpf.dll: AddressSearchControl, FiasClient (HTTP POST);
 - DbCommon.dll: ConnectionFactory, SecurityProvider.
 
 Локальные пути к исследовательским каталогам, реальные адреса окружений, сертификаты, пароли, персональные данные и содержимое рабочих файлов обмена в репозиторий не включаются.
