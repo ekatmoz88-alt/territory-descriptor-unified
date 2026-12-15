@@ -4,6 +4,7 @@
 
 - [Обзор фактической реализации и границ компонентов](code-inventory.md)
 - [UMMS: модели персоны, SOAP-клиент и пробелы доказательств](umms-client.md)
+- [ModuleMobile 1.40 — локальное хранение, SOAP и файловый обмен](module-mobile-as-built.md)
 - [Адресная подсистема — модели, справочник типов и поиск ФИАС](address-subsystem.md)
 - [SQLite Data Access Layer](sqlite-data-layer.md)
 - [UMMS: модель данных, идентификаторы, SQLite и файловый обмен](umms-data-model-storage-and-transfer.md)
