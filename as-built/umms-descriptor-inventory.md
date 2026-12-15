@@ -135,7 +135,7 @@
 
 `authorize`, `searchPersonFile`, `getPersonDocuments`, `getPersonAddresses`, `getPersonCasesInfo`, `getDocumentDetail`, `getAddressDetail`, `issueNewDocument`, `rollbackIssueNewDocument`, `processS2`, `rollbackS2`, `processS3`, `rollbackS3`, `processS4`, `rollbackS4`.
 
-Это инвентаризация методов клиентского proxy в указанных версиях, а не утверждение о полном составе серверного API или о том, что все операции успешно выполнялись в реальной среде. Девять операций в кратком публичном описании — более узкая опубликованная выборка.
+Это инвентаризация методов клиентского proxy в указанных версиях, а не утверждение о полном составе серверного API или о том, что все операции успешно выполнялись в реальной среде. Список из краткого публичного API-описания и список методов proxy различаются: например, в кратком описании есть `getCountryDictionary`, а в перечисленном proxy — сценарные операции `processS2/S3/S4` и их откаты. Эти перечни нельзя считать взаимозаменяемыми.
 
 Подтверждённые цепочки на стороне клиента:
 - `getPersonDocuments(personId)` получает список документов; при преобразовании каждого элемента с непустым `document` клиент вызывает `getDocumentDetail(documentId)`.
