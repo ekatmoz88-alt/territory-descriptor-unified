@@ -6,6 +6,7 @@
 - [UMMS: модели персоны, SOAP-клиент и пробелы доказательств](umms-client.md)
 - [Адресная подсистема — модели, справочник типов и поиск ФИАС](address-subsystem.md)
 - [SQLite Data Access Layer](sqlite-data-layer.md)
+- [UMMS: модель данных, идентификаторы, SQLite и файловый обмен](umms-data-model-storage-and-transfer.md)
 - [SQLiteDataReaderEx — чтение типизированных значений](sources/DbStationary.Data/SQLiteDataReaderEx.md)
 - [SQLiteMaps — сопоставление строк SQLite с моделями](sources/DbStationary.Data/SQLiteMaps.md)
 - [OCR и распознавание шрифтов — реконструкция по исходным листингам](docs/ocr-font-recognition-review.md)
