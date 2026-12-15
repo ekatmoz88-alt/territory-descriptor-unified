@@ -198,6 +198,22 @@
 - Этот адресный поиск — отдельная интеграция ModuleMobile 1.28 с Elasticsearch; его нельзя смешивать с SOAP-интеграцией UMMS или считать частью ПОШ ВБД без дополнительных доказательств.
 
 
+
+### 6.6 Адресная модель и граница сохранения результата в ModuleMobile 1.28
+
+Дополнительная проверка декомпилированных сборок уточнила модель адресных данных:
+
+- `Common.Wpf.AddressSearchControl.FiasTextBoxOnTextChanged()` запускает `FillFias()`, если элемент списка не выбран и `FiasUrl` задан.
+- `FillFias()` вызывает `FiasClient.GetResult()`, очищает `FiasAddress` и добавляет полученные `FiasItem`.
+- В просмотренном коде `AddressSearchControl` не найден обработчик `SelectionChanged` или явное присвоение выбранного `FiasItem` полям модели.
+- `FiasItem` содержит только `Id` и `Name`.
+- `Common.Data.Models.AddressSearchModel` содержит `FiasCode`, параметры адреса, страны, даты и жилья.
+- `Common.Data.Models.Umms.UmmsAddressModel` содержит `Id`, `UmmsAddressId`, `AddressType`, `AddressTypeId`, `AddressFrom`, `AddressTo`, `Address`, `Signals` и `AddressObjectId`.
+- `Common.Data.Models.DossierModel` содержит коллекцию `UmmsAddresses`.
+
+**Граница доказательства:** наличие `AddressObjectId` в `UmmsAddressModel` не доказывает, что в него записывается `FiasItem.Id`. Передача выбранного результата поиска в `UmmsAddressModel`, сохранение в SQLite и дальнейшая передача на сервер пока не установлены. Поиск методов в `DbMobile.dll` по именам классов адреса/досье не выявил подходящих классов; это не заменяет проверку SQL и всех методов записи.
+
+
 ## 7. ВБД и ПОШ ВБД: только документная модель
 
 Документы описывают следующий предполагаемый процесс: ПОМС проходит авторизацию через ПОШ ВБД; шлюз взаимодействует с ВБД, выполняет запросы и проверяет непротиворечивость документной истории; мобильный модуль выбирает истории для экспорта/обмена.
