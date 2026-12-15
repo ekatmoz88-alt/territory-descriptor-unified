@@ -1,8 +1,8 @@
-# ARM Descriptor — System Design and Logical Architecture
+# Dossier Processing Workstation (ARM “Deshifrator”) — System Design and Logical Architecture
 
 ## Context
 
-ARM Descriptor is an automated document-processing workstation comprising a stationary station and a mobile station. Its documented external context includes the departmental database (ВБД), PPO PAK as the named departmental information environment in the supplied materials, and gateway software (ПОШ ВБД).
+Dossier Processing Workstation (ARM “Deshifrator”) is an automated document-processing workstation comprising a stationary station and a mobile station. Its documented external context includes the departmental database (ВБД), PPO PAK as the named departmental information environment in the supplied materials, and gateway software (ПОШ ВБД).
 
 The workstation complex and the external information system are kept as separate architecture boundaries. This document does not assert that every named external system is one deployed product or that every described interface was implemented in a specific build.
 
