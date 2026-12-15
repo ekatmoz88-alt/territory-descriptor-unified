@@ -19,6 +19,8 @@
 - `caseInfo.id` копируется в `UmmsCaseModel.UmmsCaseId`;
 - `PersonAddressType.personAddressId` копируется в `UmmsAddressModel.UmmsAddressId`.
 
+Идентификаторы справочных объектов внутри `ScenarioXml` (например, `Region`, `Reason`, `AddressType`, `Country`) относятся к моделям справочников и не являются `UmmsCaseModel.Id` или SQLite row ID. Их нельзя смешивать с идентификаторами строк таблиц и внешними UMMS ID.
+
 Для адресов подробности запрашиваются через `getAddressDetail(personAddressId)`; для документов `getPersonDocuments(personId)` преобразует список документов и вызывает `getDocumentDetail(documentId)` для каждого элемента с непустым `document`.
 
 ## 2. Проверенная физическая схема SQLite
