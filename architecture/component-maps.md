@@ -1,6 +1,6 @@
 # Component maps — detailed architecture views
 
-> Companion to the [canonical architecture catalogue](./diagrams.md) and its [interactive bilingual HTML view](../materials/architecture/architecture.html). This file contains 7 core Mermaid diagrams for the unified ARM (sections 1–4). Section 6 is a separate appendix with 3 source-context diagrams for PPO ID Docs; these are not part of the 17 core ARM diagrams and must not be merged into the ARM architecture. The SQLite data-access diagram is expanded in the [standalone source review](https://ekatmoz88-alt.github.io/github-profile-dashboard-vite/docs/sqlite-data-access-review.html). These diagrams expand component views of one ARM. The workstation names in historical source material are treated as aliases for the same complex; POSS, POMS and POSH External Data Service are internal contours, while External Integration Service and External Data Service are external boundaries. The diagrams are logical architecture views and do not reconstruct the physical topology of every individual installation. For a separate reconstruction of the supplied Visio and presentation diagrams (including the exact 11/6/5 functional-block inventory, 9/3/4 software-module views, trust-level variants and dossier lifecycle), see [legacy application source и АРМ обработки досье — реконструкция по первичным схемам](./deshifrator-14-source-reconstruction.ru.md).
+> Companion to the [canonical architecture catalogue](./diagrams.md) and its [interactive bilingual HTML view](../materials/architecture/architecture.html). This file contains 7 core Mermaid diagrams for the unified ARM (sections 1–4). Section 6 is a separate appendix with 3 source-context diagrams for PPO ID Docs; these are not part of the 17 core ARM diagrams and must not be merged into the ARM architecture. The SQLite data-access diagram is expanded in the [standalone source review](https://ekatmoz88-alt.github.io/github-profile-dashboard-vite/docs/sqlite-data-access-review.html). These diagrams expand component views of one ARM. The workstation names in historical source material are treated as aliases for the same complex; the stationary, mobile and gateway contours are internal, while External Integration Service and External Data Service are external boundaries. The diagrams are logical architecture views and do not reconstruct the physical topology of every individual installation. For a separate reconstruction of the supplied Visio and presentation diagrams (including the exact 11/6/5 functional-block inventory, 9/3/4 software-module views, trust-level variants and dossier lifecycle), see [legacy application source и АРМ обработки досье — реконструкция по первичным схемам](./deshifrator-14-source-reconstruction.ru.md).
 
 ## 1. Dossier Processing Workstation — architecture and trust boundaries (historical source notation: «legacy application source»)
 
@@ -41,10 +41,10 @@ flowchart LR
     CONTAINER --> EXPORT
     AUTH --> GATE
   end
-  External Data Service[("Внешняя ведомственная БД")]
-  External Integration Service["Внешний интеграционный сервис External Integration Service (umms-web)"]
-  GATE <-->|"External Data Service access; protocol to verify"| External Data Service
-  ARM -.->|"External integration contract; runtime flow to verify"| External Integration Service
+  EXT_DATA[("Внешняя ведомственная БД")]
+  EXT_INTEGRATION["Внешний интеграционный сервис External Integration Service"]
+  GATE <-->|"External Data Service access; protocol to verify"| EXT_DATA
+  ARM -.->|"External integration contract; runtime flow to verify"| EXT_INTEGRATION
 ```
 
 The source specification describes trust zones for the internal mobile, stationary and gateway contours and an external External Data Service boundary. It also describes removable-media transfer, `.ummstr` files, gateway authentication, dossier search, editing, preview, printing, font tools, comparison, and consistency checks. Exact trust-zone enforcement and cryptographic allocation must be verified against the original technical-project revision and implementation evidence.
@@ -136,7 +136,7 @@ flowchart TB
   INV -.-> NOTE
 ```
 
-The historical database overview labelled legacy application source identifies Oracle as its DBMS and reports 401 tables. The mapping of this inventory to the physical data layer of the unified ARM is not established. A separate physical specification contains 381 numbered entries; the counts come from different source documents and have not been reconciled. This does not refer to the independent Independent analytics project project. Prefixes are not assumed to be Oracle schema owners. This diagram is a database inventory view, not an ERD and not a deployment view. To build the physical schema map, inspect DDL or permitted Oracle dictionary metadata for owners, objects, columns, constraints, views, PL/SQL units, triggers, and dependencies. Do not use production rows or secrets.
+The historical database overview labelled legacy application source identifies Oracle as its DBMS and reports 401 tables. The mapping of this inventory to the physical data layer of the unified ARM is not established. A separate physical specification contains 381 numbered entries; the counts come from different source documents and have not been reconciled. This does not refer to the independent analytics project. Prefixes are not assumed to be Oracle schema owners. This diagram is a database inventory view, not an ERD and not a deployment view. To build the physical schema map, inspect DDL or permitted Oracle dictionary metadata for owners, objects, columns, constraints, views, PL/SQL units, triggers, and dependencies. Do not use production rows or secrets.
 
 ## 3. Dossier Processing Workstation — application suite and shared libraries
 
