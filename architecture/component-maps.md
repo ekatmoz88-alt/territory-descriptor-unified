@@ -1,12 +1,12 @@
 # Component maps — detailed architecture views
 
-> Companion to the [canonical architecture catalogue](./diagrams.md) and its [interactive bilingual HTML view](../materials/architecture/architecture.html). This file contains 7 core Mermaid diagrams for the unified ARM (sections 1–4). Section 6 is a separate appendix with 3 source-context diagrams for PPO ID Docs; these are not part of the 17 core ARM diagrams and must not be merged into the ARM architecture. The SQLite data-access diagram is expanded in the [standalone source review](https://ekatmoz88-alt.github.io/github-profile-dashboard-vite/docs/sqlite-data-access-review.html). These diagrams expand component views of one ARM. The workstation names in historical source material are treated as aliases for the same complex; POSS, POMS and POSH VBD are internal contours, while UMMS and VBD are external boundaries. The diagrams are logical architecture views and do not reconstruct the physical topology of every individual installation. For a separate reconstruction of the supplied Visio and presentation diagrams (including the exact 11/6/5 functional-block inventory, 9/3/4 software-module views, trust-level variants and dossier lifecycle), see [ППО ПАК и АРМ обработки досье — реконструкция по первичным схемам](./deshifrator-14-source-reconstruction.ru.md).
+> Companion to the [canonical architecture catalogue](./diagrams.md) and its [interactive bilingual HTML view](../materials/architecture/architecture.html). This file contains 7 Mermaid diagrams for the documented workstation and reviewed software contexts (sections 1–4). Section 6 is a separate appendix with 3 source-context diagrams for PPO ID Docs; these are not part of the 17 core ARM diagrams and must not be merged into the ARM architecture. The SQLite data-access diagram is expanded in the [standalone source review](https://ekatmoz88-alt.github.io/github-profile-dashboard-vite/docs/sqlite-data-access-review.html). These diagrams preserve several source contexts. The workstation diagrams describe the project components POSS, POMS, POSH VBD and VBD; the source-code diagrams describe the reviewed ModuleMobile/ModuleStationary software; UMMS is a separate external SOAP service. PПО «Территория» federal/regional materials are documentary context. Identity and runtime links between these contexts are not assumed unless explicitly verified. The diagrams are logical architecture views and do not reconstruct the physical topology of every individual installation. For a separate reconstruction of the supplied Visio and presentation diagrams (including the exact 11/6/5 functional-block inventory, 9/3/4 software-module views, trust-level variants and dossier lifecycle), see [ППО ПАК и АРМ обработки досье — реконструкция по первичным схемам](./deshifrator-14-source-reconstruction.ru.md).
 
 ## 1. Dossier Processing Workstation — architecture and trust boundaries (historical source notation: «ППО ПАК»)
 
 ```mermaid
 flowchart LR
-  subgraph ARM["Единый программный комплекс АРМ"]
+  subgraph ARM["Проектное рабочее место обработки документной истории"]
     subgraph MOBILE["ПОМС — мобильный контур"]
       AUTH["Gateway authentication"]
       SEARCH["Structured search"]
@@ -214,7 +214,7 @@ Exact SOAP envelopes, namespaces, SOAPAction values, schemas, authentication, er
 - The Dossier Processing Workstation diagrams reflect specified logical functions and trust boundaries; they do not independently prove implementation.
 - Dossier Processing Workstation diagrams are limited to the application suite and source excerpts that have been reviewed.
 - UMMS API operation names are documented; complete wire-level contracts and deployment details are not included.
-- Treat ARM PPO «Territory», ARM «Deshifrator», R&D «Diskriptor-14» and Dossier Processing Workstation as names for one ARM. Do not model them as distinct application boundaries.
+- Do not treat ARM PPO «Territory», ARM «Deshifrator», R&D «Diskriptor-14», PPO PAK and Dossier Processing Workstation as one product solely because the names occur in related source materials. Preserve each source context until a direct interface or identity statement is verified.
 - Keep the independent Oracle DMRS / GLOBAL11 project outside the PPO PAK documentation. Do not confuse it with the Oracle DBMS identified in PPO PAK database materials.
 - Draw a runtime integration only when primary evidence establishes it.
 
