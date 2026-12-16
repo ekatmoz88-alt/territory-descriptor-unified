@@ -16,6 +16,7 @@
 - [SymbolAnalyzator — анализ признаков символа и хэширование](ocr-symbol-analyzer.md)
 - [Обмен файлами и MRZ](../architecture/data-exchange-and-mrz.md)
 - [MRZ TD3 — структура, контрольные цифры и проверки](mrz-td3-spec.md)
+- [Printer.exe — аудит формирования МЧЗ и печати паспорта](printer-mrz-audit.md)
 - [Матрица трассировки As-Specified ↔ Architecture ↔ As-Built](traceability.md)
 
 ## Ключевые оговорки
