@@ -21,6 +21,7 @@
 - [UMMS — инвентаризация компонентов клиента](/as-built/umms-descriptor-inventory.md)
 - [Адресная подсистема — модели, справочник типов и поиск ФИАС](/as-built/address-subsystem.md)
 - [MRZ TD3 — структура и контрольные цифры](/as-built/mrz-td3-spec.md)
+- [Printer.exe — аудит формирования МЧЗ](/as-built/printer-mrz-audit.md)
 - [SQLite Data Access Layer](/as-built/sqlite-data-layer.md)
 - [DbStationary — реестр исходников и доказательств](/as-built/evidence/dbstationary-source-register.md)
 - [C# / SQLite Data Access Layer Review](/as-built/docs/data-access-review.md)
