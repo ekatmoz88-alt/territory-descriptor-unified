@@ -22,6 +22,8 @@
 - [Адресная подсистема — модели, справочник типов и поиск ФИАС](/as-built/address-subsystem.md)
 - [MRZ TD3 — структура и контрольные цифры](/as-built/mrz-td3-spec.md)
 - [SQLite Data Access Layer](/as-built/sqlite-data-layer.md)
+- [DbStationary — реестр исходников и доказательств](/as-built/evidence/dbstationary-source-register.md)
+- [C# / SQLite Data Access Layer Review](/as-built/docs/data-access-review.md)
 - [ConnectionFactory — SQLite connection](/as-built/sources/DbStationary.Data/ConnectionFactory.md)
 - [SQLiteDataReaderEx — typed column access](/as-built/sources/DbStationary.Data/SQLiteDataReaderEx.md)
 - [SQLiteMaps — model mapping](/as-built/sources/DbStationary.Data/SQLiteMaps.md)

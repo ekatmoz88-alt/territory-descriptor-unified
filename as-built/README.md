@@ -7,6 +7,8 @@
 - [ModuleMobile 1.40 — локальное хранение, SOAP и файловый обмен](module-mobile-as-built.md)
 - [Адресная подсистема — модели, справочник типов и поиск ФИАС](address-subsystem.md)
 - [SQLite Data Access Layer](sqlite-data-layer.md)
+- [DbStationary — реестр исходников и доказательств](evidence/dbstationary-source-register.md)
+- [C# / SQLite Data Access Layer Review](docs/data-access-review.md)
 - [UMMS: модель данных, идентификаторы, SQLite и файловый обмен](umms-data-model-storage-and-transfer.md)
 - [SQLiteDataReaderEx — чтение типизированных значений](sources/DbStationary.Data/SQLiteDataReaderEx.md)
 - [SQLiteMaps — сопоставление строк SQLite с моделями](sources/DbStationary.Data/SQLiteMaps.md)
