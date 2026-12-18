@@ -45,6 +45,7 @@
 - [ERD — 24 прикладные таблицы](/data-model/reconstructed-erd.md)
 - [Oracle: сверка логического и физического каталогов](/data-model/oracle-logical-vs-physical-reconciliation.md)
 - [Миграции и SQL-тесты](/data-model/db/README.md)
+- [Матрица трассировки SOAP ↔ БД](/data-model/soap-db-traceability.md)
 
 ## Repository
 - [GitHub source](https://github.com/ekatmoz88-alt/territory-descriptor-unified)

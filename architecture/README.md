@@ -30,3 +30,41 @@
 - `ModuleStationary` / `ModuleMobile` — имена программных компонентов в исходниках; соответствие внутренним контурам требует подтверждения.
 - UMMS / `umms-web` — внешняя система/сервис. Не смешивать с доменом «Граждане».
 - Схемы описывают логическую архитектуру; не все связи подтверждены развернутой промышленной топологией.
+
+
+## Интерактивные схемы архитектуры (C4 & Sequence)
+
+### 1. Контекст и границы АРМ обработки досье (C4 Context)
+
+```mermaid
+flowchart LR
+    Operator(["Оператор АРМ"]) --> UI["Desktop UI (.NET / WinForms)"]
+    Scanner(["Сканер / Камера"]) --> OCR["Модуль OCR и MRZ TD3<br/>(SymbolAnalyzator)"]
+    OCR --> UI
+    UI --> DAL["SQLite Data Access Layer<br/>(ConnectionFactory / SQLiteMaps)"]
+    DAL --> LocalDB[("Локальная БД SQLite<br/>(24 прикладные таблицы)")]
+    UI --> SoapClient["UMMS SOAP Client<br/>(UmmsNp proxy)"]
+    SoapClient -. "SOAP 1.1 / XML" .-> ExternalUMMS["Внешний сервис UMMS<br/>(интеграционный контур)"]
+    LocalDB -. "Репликация / сверка" .-> CentralOracle[("Центральный каталог Oracle")]
+```
+
+### 2. Последовательность обработки досье и обращения к SOAP (Sequence)
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor Op as Оператор АРМ
+    participant OCR as OCR / MRZ TD3
+    participant App as Ядро АРМ
+    participant DB as SQLite (Локальная БД)
+    participant SOAP as UMMS SOAP Proxy
+
+    Op->>OCR: Сканирование документа (MRZ)
+    OCR-->>App: Распознанные реквизиты и контрольные суммы
+    App->>DB: Поиск локального досье (SQLiteCommandEx)
+    DB-->>App: Статус и локальные записи
+    App->>SOAP: searchPersonFile / getPersonDocuments (XML)
+    SOAP-->>App: Ответ реестра (PersonInfo / DocumentType)
+    App->>DB: Сохранение обновлений в таблицы досье
+    App-->>Op: Отображение карточки и статуса проверки
+```
