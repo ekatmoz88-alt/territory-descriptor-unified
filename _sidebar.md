@@ -5,6 +5,7 @@
 ## 1. As-Specified
 - [Требования и спецификации](/specs/README.md)
 - [ОКР «Дискриптор-14»](/specs/okr-diskriptor-14.md)
+  * [Контур ПОШ ВБД ↔ ВБД](specs/posh-vbd-gateway-spec.md)
 - [Технические требования](/specs/technical-requirements.md)
 - [Спецификации внутренних контуров](/specs/subsystems.md)
 - [ПМИ / Методика испытаний](/specs/test-methodology.md)
