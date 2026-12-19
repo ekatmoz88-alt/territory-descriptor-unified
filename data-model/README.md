@@ -10,3 +10,5 @@
 
 **Граница:** модель является реконструированной логической схемой, а не физической схемой промышленной Oracle/SQLite-БД и не доказательством фактической реализации ВБД или шлюза в приложении.
 - [Интерактивная карта ИБ ППО «Территория» (26 модулей, As-Specified 2014)](../explorer/territory-db-explorer.html :ignore)
+
+<iframe src="explorer/territory-db-explorer.html" title="Интерактивная карта ИБ ППО Территория (26 модулей)" style="width:100%;height:780px;border:1px solid #e2e8f0;border-radius:12px;margin:16px 0;background:#f8fafc" loading="lazy"></iframe>
