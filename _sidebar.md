@@ -50,4 +50,4 @@
 - [Матрица трассировки SOAP ↔ БД](/data-model/soap-db-traceability.md)
 
 ## Repository
-- [GitHub source](https://github.com/ekatmoz88-alt/territory-descriptor-unified)  * [Интерактивная карта ИБ (26 модулей)](explorer/territory-db-explorer.html :ignore)
+  * [Интерактивная карта ИБ (26 модулей)](explorer/territory-db-explorer.html ':ignore')
