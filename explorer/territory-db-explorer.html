@@ -45,6 +45,7 @@ const M=[
 {id:"1.23",g:"core",n:"Операционно-статусная модель",hubs:["CORE_CASE","CORE_PERSON","CORE_DOCUMENT","DEPARTMENT"],t:[["CORE_CASE","ID <pk>","Универсальное дело (ядро)"],["CORE_PERSON_CASE","ID <pk>","Связь дела и физлица"],["CORE_OPERATION","ID <pk>","Операция по делу"],["OPERATION_STATE_STATUS","OPERATION_ID <pk>","Матрица переходов"]]},
 {id:"1.24",g:"adm",n:"Учёт бланков",hubs:["CORE_CASE","DEPARTMENT","USERS"],t:[["BLANK","BLK_ID <pk>","Бланк строгой отчётности"],["BLANK_PROCESS","BLP_ID <pk>","Движение бланка"],["CORE_DOCUMENT_DESTRUCTION","ID <pk>","Акт уничтожения"]]},
 {id:"1.25",g:"ext",n:"Загрузка данных и витрины ФХД",hubs:["CORE_PERSONDATA","CORE_DOCUMENT"],t:[["STG_LOAD_PROCESS","SLP_ID <pk>","Процесс загрузки в ФХД"],["FHD_PERSONDATA_DOCUMENT","FPD_ID <pk>","Витрина документов ФХД"],["FHD_PERSONDATA_REGISTRATION","FPR_ID <pk>","Витрина регистраций ФХД"]]},
+{id:"1.26",g:"ext",n:"Вспомогательные подсистемы ФХД",hubs:["DICT_COMMON"],t:[["SX_REQUEST","REQ_ID <pk>","Веерный запрос к рег. ППО"],["SX_RESPONSE_UMMS","RSP_ID <pk>","Ответ от рег. УММС"],["FHD_UPDATE_LOG","UPD_ID <pk>","Журнал обновлений ФХД"]]}
 ];
 let sel="1.23",grp="all",qry="";
 function draw(){
