@@ -1,15 +1,22 @@
 <!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><title>ППО «Территория» — Схема БД (26 модулей)</title>
-<style>body{font-family:system-ui,sans-serif;background:#f8f7f3;color:#1e242b;margin:0;padding:18px}
-h2{margin:0 0 4px;font-size:1.15rem}.sub{color:#5f6873;font-size:.82rem;margin-bottom:12px}
-.bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
-input{background:#fff;border:1px solid #d8d1c3;color:#1e242b;padding:6px 10px;border-radius:6px;min-width:220px}
-button{background:#fff;border:1px solid #d8d1c3;color:#1e242b;padding:5px 10px;border-radius:6px;cursor:pointer;font-size:.78rem;font-weight:600}
-button.act{border-color:#2b7de9;color:#2b7de9;background:rgba(43,125,233,.08)}
-.lay{display:grid;grid-template-columns:1.35fr 1fr;gap:16px}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;align-content:start}
-.card{background:#fff;border:1.5px solid #e2e0d8;border-radius:8px;padding:10px;cursor:pointer}.card.sel{border-color:#2b7de9;box-shadow:0 4px 12px rgba(43,125,233,.12)}.card.dim{opacity:.35}
-.pnl{background:#fff;border:1px solid #e2e0d8;border-radius:8px;padding:14px;position:sticky;top:14px}
-table{width:100%;border-collapse:collapse;margin-top:8px;font-size:.78rem}th,td{border-bottom:1px solid #e2e0d8;padding:5px;text-align:left}
-.tag{background:#eef4fc;color:#2b7de9;padding:2px 6px;border-radius:4px;font-size:.7rem;font-weight:700}.chk{color:#b45309;font-size:.78rem;margin:6px 0}
+<style>body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#fff;color:#24292e;margin:0;padding:24px;line-height:1.6}
+h2{margin:0 0 8px;padding-bottom:8px;font-size:1.35rem;font-weight:600;border-bottom:1px solid #eaecef}
+.sub{color:#586069;font-size:.88rem;margin-bottom:16px}
+.bar{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid #eaecef}
+input{background:#fafbfc;border:1px solid #e1e4e8;color:#24292e;padding:6px 10px;border-radius:4px;min-width:240px;font-size:.85rem}
+button{background:#fafbfc;border:1px solid #e1e4e8;color:#24292e;padding:5px 11px;border-radius:4px;cursor:pointer;font-size:.82rem;font-weight:500}
+button.act{border-color:#0366d6;color:#0366d6;background:#f1f8ff;font-weight:600}
+.lay{display:grid;grid-template-columns:1.25fr 1fr;gap:20px;align-items:start}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.card{background:#fff;border:1px solid #e1e4e8;border-radius:4px;padding:10px 12px;cursor:pointer}
+.card.sel{border-color:#0366d6;background:#f1f8ff;box-shadow:inset 3px 0 0 #0366d6}
+.card.dim{opacity:.38}
+.pnl{background:#fafbfc;border:1px solid #e1e4e8;border-radius:4px;padding:16px;position:sticky;top:16px}
+table{width:100%;border-collapse:collapse;margin-top:10px;font-size:.84rem;background:#fff}
+th,td{border:1px solid #dfe2e5;padding:6px 10px;text-align:left}
+th{background:#f6f8fa;font-weight:600}
+.tag{background:#f1f8ff;color:#0366d6;border:1px solid #c8e1ff;padding:1px 6px;border-radius:3px;font-size:.74rem;font-weight:600}
+.chk,.warn{color:#735c0f;background:#fffbdd;border:1px solid #d9d0a5;padding:6px 10px;border-radius:4px;font-size:.82rem;margin:8px 0}
 @media(max-width:860px){.lay{grid-template-columns:1fr}}</style></head><body>
 <h2>ППО «Территория» — Карта ИБ (18387502.425530.9-4757-6.П6.02.01-М)</h2>
 <div class="sub">As-Specified модель Oracle (26 модулей) · Клик по карточке подсвечивает связи через CORE_* и DICT_*</div>
@@ -51,11 +58,11 @@ function draw(){
     const okQ=!s||m.n.toLowerCase().includes(s)||m.id.includes(s)||m.t.some(r=>r[0].toLowerCase().includes(s));
     const linked=m.id===sel||relM.some(r=>r.id===m.id);
     const cls="card"+(m.id===sel?" sel":"")+((!okG||!okQ||(!linked&&grp==="all"&&!s))?" dim":"");
-    return `<div class="${cls}" onclick="sel='${m.id}';draw()"><span class="tag">${m.id}</span> <b>${m.n}</b><div style="font-size:.75rem;color:#5f6873;margin-top:4px">${m.t.map(x=>x[0]).join(", ")}</div></div>`;
+    return `<div class="${cls}" onclick="sel='${m.id}';draw()"><span class="tag">${m.id}</span> <b>${m.n}</b><div style="font-size:.75rem;color:#586069;margin-top:4px">${m.t.map(x=>x[0]).join(", ")}</div></div>`;
   }).join("");
   const rows=cur.t.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("");
   const links=relM.map(r=>`<div>• <b>${r.id} ${r.n}</b> (${r.hubs.filter(h=>cur.hubs.includes(h)).join(", ")})</div>`).join("");
-  document.getElementById("info").innerHTML=`<h3>${cur.id}. ${cur.n}</h3><div class="sub">Узлы: <b>${cur.hubs.join(", ")}</b></div><table><tr><th>Таблица</th><th>Ключ</th><th>Назначение</th></tr>${rows}</table><h4 style="margin:10px 0 6px;font-size:.85rem;color:#2b7de9">Связанные модули (${relM.length}):</h4><div style="font-size:.78rem">${links}</div>`;
+  document.getElementById("info").innerHTML=`<h3>${cur.id}. ${cur.n}</h3><div class="sub">Узлы: <b>${cur.hubs.join(", ")}</b></div><table><tr><th>Таблица</th><th>Ключ</th><th>Назначение</th></tr>${rows}</table><h4 style="margin:10px 0 6px;font-size:.85rem;color:#0366d6">Связанные модули (${relM.length}):</h4><div style="font-size:.78rem">${links}</div>`;
 }
 document.querySelectorAll("button[data-g]").forEach(b=>b.onclick=()=>{document.querySelectorAll("button[data-g]").forEach(x=>x.classList.remove("act"));b.classList.add("act");grp=b.dataset.g;draw();});
 document.getElementById("q").oninput=e=>{qry=e.target.value;draw();};

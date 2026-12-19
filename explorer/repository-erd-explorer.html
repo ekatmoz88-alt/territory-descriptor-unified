@@ -1,15 +1,22 @@
 <!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><title>Repository ERD — 24 таблицы (V001 + V002)</title>
-<style>body{font-family:system-ui,sans-serif;background:#f8f7f3;color:#1e242b;margin:0;padding:18px}
-h2{margin:0 0 4px;font-size:1.15rem}.sub{color:#5f6873;font-size:.82rem;margin-bottom:12px}
-.bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
-input{background:#fff;border:1px solid #d8d1c3;color:#1e242b;padding:6px 10px;border-radius:6px;min-width:220px}
-button{background:#fff;border:1px solid #d8d1c3;color:#1e242b;padding:5px 10px;border-radius:6px;cursor:pointer;font-size:.78rem;font-weight:600}
-button.act{border-color:#2b7de9;color:#2b7de9;background:rgba(43,125,233,.08)}
-.lay{display:grid;grid-template-columns:1.35fr 1fr;gap:16px}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;align-content:start}
-.card{background:#fff;border:1.5px solid #e2e0d8;border-radius:8px;padding:10px;cursor:pointer}.card.sel{border-color:#2b7de9;box-shadow:0 4px 12px rgba(43,125,233,.12)}.card.dim{opacity:.35}
-.pnl{background:#fff;border:1px solid #e2e0d8;border-radius:8px;padding:14px;position:sticky;top:14px}
-table{width:100%;border-collapse:collapse;margin-top:8px;font-size:.78rem}th,td{border-bottom:1px solid #e2e0d8;padding:5px;text-align:left}
-.tag{background:#eef4fc;color:#2b7de9;padding:2px 6px;border-radius:4px;font-size:.7rem;font-weight:700}.chk{color:#b45309;font-size:.78rem;margin:6px 0}
+<style>body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#fff;color:#24292e;margin:0;padding:24px;line-height:1.6}
+h2{margin:0 0 8px;padding-bottom:8px;font-size:1.35rem;font-weight:600;border-bottom:1px solid #eaecef}
+.sub{color:#586069;font-size:.88rem;margin-bottom:16px}
+.bar{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid #eaecef}
+input{background:#fafbfc;border:1px solid #e1e4e8;color:#24292e;padding:6px 10px;border-radius:4px;min-width:240px;font-size:.85rem}
+button{background:#fafbfc;border:1px solid #e1e4e8;color:#24292e;padding:5px 11px;border-radius:4px;cursor:pointer;font-size:.82rem;font-weight:500}
+button.act{border-color:#0366d6;color:#0366d6;background:#f1f8ff;font-weight:600}
+.lay{display:grid;grid-template-columns:1.25fr 1fr;gap:20px;align-items:start}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.card{background:#fff;border:1px solid #e1e4e8;border-radius:4px;padding:10px 12px;cursor:pointer}
+.card.sel{border-color:#0366d6;background:#f1f8ff;box-shadow:inset 3px 0 0 #0366d6}
+.card.dim{opacity:.38}
+.pnl{background:#fafbfc;border:1px solid #e1e4e8;border-radius:4px;padding:16px;position:sticky;top:16px}
+table{width:100%;border-collapse:collapse;margin-top:10px;font-size:.84rem;background:#fff}
+th,td{border:1px solid #dfe2e5;padding:6px 10px;text-align:left}
+th{background:#f6f8fa;font-weight:600}
+.tag{background:#f1f8ff;color:#0366d6;border:1px solid #c8e1ff;padding:1px 6px;border-radius:3px;font-size:.74rem;font-weight:600}
+.chk,.warn{color:#735c0f;background:#fffbdd;border:1px solid #d9d0a5;padding:6px 10px;border-radius:4px;font-size:.82rem;margin:8px 0}
 @media(max-width:860px){.lay{grid-template-columns:1fr}}</style></head><body>
 <h2>Repository ERD — 24 прикладные таблицы (V001 + V002)</h2>
 <div class="sub">Интерактивная схема PostgreSQL (без flyway_schema_history) · Клик по таблице подсвечивает внешние ключи V002</div>
@@ -62,11 +69,11 @@ function draw(){
     const okG=grp==="all"||t.g===grp, s=qry.trim().toLowerCase();
     const okQ=!s||t.id.includes(s)||t.d.toLowerCase().includes(s)||t.f.some(r=>r[0].includes(s));
     const dim=(!okG||!okQ)||(grp==="all"&&!s&&!linked.has(t.id));
-    return `<div class="card ${t.id===sel?"sel":""} ${dim?"dim":""}" onclick="sel='${t.id}';draw()"><b>${t.id}</b><div style="font-size:.75rem;color:#5f6873;margin-top:3px">${t.d}</div></div>`;
+    return `<div class="card ${t.id===sel?"sel":""} ${dim?"dim":""}" onclick="sel='${t.id}';draw()"><b>${t.id}</b><div style="font-size:.75rem;color:#586069;margin-top:3px">${t.d}</div></div>`;
   }).join("");
   const cur=T.find(x=>x.id===sel);
   const chks=cur.c.map(x=>`<div class="chk">✔ ${x}</div>`).join("");
-  const links=rel.map(r=>`<div>• <b>${r[0]}</b> → <b>${r[1]}</b> <span style="color:#5f6873">(${r[2]})</span></div>`).join("");
+  const links=rel.map(r=>`<div>• <b>${r[0]}</b> → <b>${r[1]}</b> <span style="color:#586069">(${r[2]})</span></div>`).join("");
   const rows=cur.f.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("");
   document.getElementById("info").innerHTML=`<h3>${cur.id}</h3><div class="sub">${cur.d}</div>${chks}<div style="font-size:.78rem;margin:8px 0">${links}</div><table><tr><th>Столбец</th><th>Тип / Ключ</th><th>Описание</th></tr>${rows}</table>`;
 }
