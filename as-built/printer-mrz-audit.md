@@ -75,6 +75,15 @@
 
 По имеющимся данным нельзя заключить, какие именно поля отображаются в окне и доступны ли они для редактирования. Для этого нужно исследовать BAML и bindings.
 
+### 4.1. Реконструкция BAML-ресурсов, команд и шрифтов (v1.33.0.0)
+
+Анализ BAML-ресурсов сборки `Printer.exe` (v1.33.0.0) уточняет структуру UI:
+
+- **Поля `mrzwindow.baml`:** в разметке 11 полей — `Фамилия` (`F`), `Имя` (`I`), `Отчество` (`O`), `Серия` (`S`), `Номер` (`N`), `Дата рождения` (`R`), `Пол` (`G`), `Дата выдачи` (`V`), `Код подразделения` (`C`), а также `МЧЗ строка 1` (`M1`) и `МЧЗ строка 2` (`M2`) шрифтом `Courier New`.
+- **Команды `MainPaintControl` (`MainWindowCommands`):** `NewLayoutCommand`, `LoadLayoutFromFileCommand`, `SaveLayoutToFileCommand`, `PrintCommand`, `AddLineCommand`, `AddFrameCommand`, `GenerateMchzCommand`, `DeleteLineCommand`, `SelectAllCommand`, `CopyNumberCommand`.
+- **Окна и контролы:** `CopyNumberWindow`, `SelectNewLayout` и вкладки `PageTabControl`.
+- **Ресурсы и принтер:** шрифты `ds_moster.ttf` и `ocr-b-10-pitch-bt.ttf` (OCR-B), подложки `00page02.jpeg` – `00page19.jpeg` (без 01 и 20), целевой принтер `Olivetti PR2+`.
+
 ## 5. Сравнение версий
 
 Во всех пяти проверенных версиях обнаружены основные классы MRZ. SHA-256 декомпилированного `LayoutHelper.cs` одинаков для пяти версий:
