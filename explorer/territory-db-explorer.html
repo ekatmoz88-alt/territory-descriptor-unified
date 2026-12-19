@@ -1,79 +1,66 @@
 <!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><title>ППО «Территория» — Схема БД (26 модулей)</title>
 <style>
   body{font-family:system-ui,sans-serif;background:#0f172a;color:#f1f5f9;margin:0;padding:18px}
-  h2{margin:0 0 4px;font-size:1.15rem} .sub{color:#94a3b8;font-size:.82rem;margin-bottom:12px}
+  h2{margin:0 0 4px;font-size:1.1rem} .sub{color:#94a3b8;font-size:.82rem;margin-bottom:12px}
   .bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
-  input{background:#1e293b;border:1px solid #334155;color:#fff;padding:6px 10px;border-radius:6px;min-width:230px}
+  input{background:#1e293b;border:1px solid #334155;color:#fff;padding:6px 10px;border-radius:6px;min-width:220px}
   button{background:#1e293b;border:1px solid #334155;color:#cbd5e1;padding:5px 10px;border-radius:6px;cursor:pointer;font-size:.78rem}
   button.act{border-color:#38bdf8;color:#38bdf8;background:rgba(56,189,248,.12)}
   .layout{display:grid;grid-template-columns:1.35fr 1fr;gap:16px}
   .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;align-content:start}
   .card{background:#1e293b;border:1.5px solid #334155;border-radius:8px;padding:10px;cursor:pointer}
-  .card.sel{border-color:#38bdf8;box-shadow:0 0 0 2px rgba(56,189,248,.25)}
-  .card.dim{opacity:.25}
-  .panel{background:#162032;border:1px solid #334155;border-radius:8px;padding:14px;position:sticky;top:14px;max-height:85vh;overflow:auto}
+  .card.sel{border-color:#38bdf8;box-shadow:0 0 0 2px rgba(56,189,248,.25)} .card.dim{opacity:.25}
+  .panel{background:#162032;border:1px solid #334155;border-radius:8px;padding:14px;position:sticky;top:14px}
   table{width:100%;border-collapse:collapse;margin-top:8px;font-size:.8rem}
   th,td{border-bottom:1px solid #334155;padding:5px;text-align:left}
   .tag{font-size:.7rem;color:#38bdf8;background:#0f172a;padding:2px 6px;border-radius:4px}
 </style></head><body>
-<h2>Графическое описание информационной базы ППО «Территория» (18387502.425530.9-4757-6.П6.02.01-М)</h2>
-<div class="sub">As-Specified модель Oracle (2014 г., 26 модулей) · Клик по модулю подсвечивает сквозные связи через CORE_* и DICT_*</div>
-<div class="bar">
-  <input id="q" placeholder="Поиск модуля или таблицы (CORE_CASE, VISA, SX_...)...">
-  <button class="act" data-g="all">Все (26)</button>
-  <button data-g="core">Ядро и НСИ</button>
-  <button data-g="mig">Миграция и учёт</button>
-  <button data-g="doc">Документы и визы</button>
-  <button data-g="adm">Адм. практика и бланки</button>
-  <button data-g="ext">Обмен и ФХД</button>
-</div>
-<div class="layout"><div class="grid" id="grid"></div><div class="panel" id="info"></div></div>
-<script>
+<h2>ППО «Территория» — Карта ИБ (18387502.425530.9-4757-6.П6.02.01-М)</h2>
+<div class="sub">As-Specified модель Oracle (26 модулей) · Клик по карточке подсвечивает связи через CORE_* и DICT_*</div>
+<div class="bar"><input id="q" placeholder="Поиск модуля или таблицы..."><button class="act" data-g="all">Все (26)</button><button data-g="core">Ядро и НСИ</button><button data-g="mig">Миграция и учёт</button><button data-g="doc">Документы и визы</button><button data-g="adm">Адм. и бланки</button><button data-g="ext">Обмен и ФХД</button></div>
+<div class="layout"><div class="grid" id="grid"></div><div class="panel" id="info"></div></div><script>
 const M=[
-{id:"1.1",g:"adm",n:"Административная практика",hubs:["CORE_CASE","CORE_PERSON_CASE","DICT_COMMON"],t:[["AP_OFFENCE_CASE","ID NUMBER <pk>","Дело об адм. правонарушении"],["AP_OFFENCE_PERSON_CASE","ID NUMBER <pk>","Фигурант правонарушения"],["RESTR_CASE","ID NUMBER <pk>","Ограничение въезда/выезда"]]},
-{id:"1.2",g:"mig",n:"Адресно-справочная работа",hubs:["CORE_PERSON","CORE_PERSONDATA","CORE_ADDRESS"],t:[["ARF_IND_CASE","ID NUMBER <pk>","Запрос по физлицу"],["ARF_JUR_CASE","ID NUMBER <pk>","Запрос по юрлицу"],["ARF_FORM_5","ID NUMBER <pk>","Адресный листок (Форма 5)"]]},
-{id:"1.3",g:"doc",n:"Гражданство",hubs:["CORE_PERSON_CASE","CORE_DOCUMENT","DICT_COMMON"],t:[["CIT_CASE","ID NUMBER <pk>","Дело по гражданству"],["CIT_QUEST_ACQN","ID NUMBER <pk>","Заявление о приёме"],["DICT_CITIZENSHIP","ID NUMBER <pk>","Справочник гражданства"]]},
-{id:"1.4",g:"core",n:"Подсистема администрирования",hubs:["DEPARTMENT","USERS","DICT_COMMON"],t:[["DEPARTMENT","ID NUMBER <pk>","Подразделение ФМС"],["USERS","ID NUMBER <pk>","Пользователи системы"],["ROLE","ID NUMBER <pk>","Роли и права доступа"],["AUD_AUTHENTICATION","ID NUMBER <pk>","Аудит сессий"]]},
-{id:"1.5",g:"core",n:"Юридическое лицо",hubs:["CORE_CASE","CORE_DOCUMENT","DEPARTMENT"],t:[["ORGANIZATION","ID NUMBER <pk>","Карточка юрлица"],["ORGANIZATIONDATA","FK ORGANIZATION_ID","Реквизиты (ИНН/ОГРН)"],["ORG_REG_CASE","CASE_ID NUMBER <pk>","Регистрационное дело ЮЛ"]]},
-{id:"1.6",g:"core",n:"Физическое лицо",hubs:["CORE_PERSON","CORE_PERSONDATA","CORE_ADDRESS","CORE_DOCUMENT"],t:[["CORE_PERSON","ID NUMBER <pk>","Базовая запись физлица"],["CORE_PERSONDATA","ID NUMBER <pk>","Персональные данные (ФИО, ДР)"],["CORE_PERSON_ADDRESS","ID NUMBER <pk>","Адреса физлица"]]},
-{id:"1.7",g:"core",n:"Нормативно-справочная информация",hubs:["DICT_COMMON","CORE_ADDRESS"],t:[["DICT_COMMON","ID NUMBER <pk>","Единый классификатор НСИ"],["DICT_OKATO","ID NUMBER <pk>","Справочник ОКАТО"],["DICT_COUNTRY","ID NUMBER <pk>","Справочник стран"]]},
-{id:"1.8",g:"ext",n:"Внешнее инф. взаимодействие",hubs:["CORE_CASE","CORE_PERSONDATA","CORE_DOCUMENT"],t:[["EXS_SYSTEM","ID NUMBER <pk>","Внешние системы"],["ICHG_INTERCHANGE","ID NUMBER <pk>","Сеанс информационного обмена"],["ICHG_MESSAGE","ID NUMBER <pk>","Сообщения обмена"],["EXS_CASE_REQUEST","XPR_REQUEST_ID NUMBER <pk>","Запросы в СМЭВ/СК"]]},
-{id:"1.9",g:"doc",n:"Заграничный паспорт",hubs:["CORE_PERSON_CASE","CORE_DOCUMENT","DICT_COMMON"],t:[["FP_CASE","ID NUMBER <pk>","Дело оформления загранпаспорта"],["FP_CASE_ISSUANCE","ID NUMBER <pk>","Выдача загранпаспорта"],["FP_CASE_LOSS","ID NUMBER <pk>","Утрата загранпаспорта"]]},
-{id:"1.10",g:"ext",n:"Запросы во внешние системы",hubs:["CORE_PERSONDATA","CORE_DOCUMENT","USERS"],t:[["SX_TASK","ID NUMBER <pk>","Задача взаимодействия с СК"],["SX_CHARGE","ID NUMBER <pk>","Начисления ГИС ГМП"],["ICHG_MESSAGE","ID NUMBER <pk>","Сообщение внешнего обмена"]]},
-{id:"1.11",g:"doc",n:"Приглашения",hubs:["CORE_PERSON_CASE","CORE_DOCUMENT","CORE_ADDRESS"],t:[["INV_CASE","ID NUMBER <pk>","Дело оформления приглашения"],["INV_INVITATION","ID NUMBER <pk>","Приглашение на въезд"],["INV_DECISION","ID NUMBER <pk>","Решение по приглашению"]]},
-{id:"1.12",g:"mig",n:"Трудовая миграция",hubs:["CORE_PERSON_CASE","CORE_DOCUMENT","DICT_COMMON"],t:[["LM_RNR_CASE","ID NUMBER <pk>","Разрешение на работу"],["LM_PATENT_CASE","ID NUMBER <pk>","Патент на работу"],["LM_NOTIFICATION","ID NUMBER <pk>","Уведомление о привлечении"]]},
-{id:"1.13",g:"mig",n:"Миграционный учёт",hubs:["CORE_PERSON_CASE","CORE_DOCUMENT","CORE_ADDRESS"],t:[["MIG_CASE_STAYINGPLACE","ID NUMBER <pk>","Постановка на учёт по месту пребывания"],["MIG_MIGRATION_CARD","MCD_ID NUMBER <pk>","Миграционная карта"],["MIG_FRONTIER_DATA","MFD_ID NUMBER <pk>","Данные пересечения границы"]]},
-{id:"1.14",g:"adm",n:"Платёжный документ",hubs:["CORE_CASE","CORE_PERSONDATA","DEPARTMENT"],t:[["CORE_PAYDOC","ID NUMBER <pk>","Платёжный документ"],["CORE_PAYDOC_CHARGE","CPC_ID NUMBER <pk>","Начисление по делу"],["CORE_PAYDOC_REFUND","ID NUMBER <pk>","Возврат платежа"]]},
-{id:"1.15",g:"mig",n:"Регистрационный учёт",hubs:["CORE_PERSON_CASE","CORE_ADDRESS","DICT_COMMON"],t:[["REG_CASE","ID NUMBER <pk>","Дело рег. учёта граждан РФ"],["REG_CASE_RLIVINGPLACE","ID NUMBER <pk>","Регистрация по месту жительства"],["REG_CASE_RSTAYINGPLACE","ID NUMBER <pk>","Регистрация по месту пребывания"]]},
-{id:"1.16",g:"mig",n:"Разрешение на временное проживание",hubs:["CORE_PERSON_CASE","DICT_COMMON"],t:[["RES_CASE","ID NUMBER <pk>","Дело оформления РВП"],["RES_DECISION","CASE_ID NUMBER <pk>","Решение по РВП"]]},
-{id:"1.17",g:"doc",n:"Убежище",hubs:["CORE_PERSONDATA","DICT_COMMON"],t:[["RFG_INIT_PERSONDATA","ID NUMBER <pk>","Анкета ходатайствующего об убежище"],["RFG_INIT_APPEAL","ID NUMBER <pk>","Ходатайство о признании беженцем"]]},
-{id:"1.18",g:"doc",n:"Российский паспорт",hubs:["CORE_PERSON_CASE","CORE_DOCUMENT","CORE_ADDRESS"],t:[["RP_CASE","ID NUMBER <pk>","Дело паспорта гражданина РФ"],["RP_ISSUANCE_CASE","ID NUMBER <pk>","Выдача/замена паспорта РФ"],["RP_LOSSORTHEFT_CASE","ID NUMBER <pk>","Утрата/хищение паспорта РФ"]]},
-{id:"1.19",g:"mig",n:"Вид на жительство",hubs:["CORE_PERSON_CASE","DICT_COMMON"],t:[["RSP_CASE","ID NUMBER <pk>","Дело оформления ВНЖ"],["RSP_DECISION","ID NUMBER <pk>","Решение по ВНЖ"]]},
-{id:"1.20",g:"adm",n:"Сигналы",hubs:["CORE_CASE","CORE_PERSON","USERS"],t:[["SGN_SIGNAL","SGN_ID NUMBER <pk>","Сигнал / сторожевой контроль"],["SGN_PERSON_DATA","SPD_SGN_ID NUMBER <pk>","Установочные данные по сигналу"]]},
+{id:"1.1",g:"adm",n:"Административная практика",hubs:["CORE_CASE","CORE_PERSON_CASE","DICT_COMMON"],t:[["AP_OFFENCE_CASE","ID <pk>","Дело об адм. правонарушении"],["AP_OFFENCE_PERSON_CASE","ID <pk>","Фигурант правонарушения"],["RESTR_CASE","ID <pk>","Ограничение въезда/выезда"]]},
+{id:"1.2",g:"mig",n:"Адресно-справочная работа",hubs:["CORE_PERSON","CORE_PERSONDATA","CORE_ADDRESS"],t:[["ARF_IND_CASE","ID <pk>","Запрос по физлицу"],["ARF_JUR_CASE","ID <pk>","Запрос по юрлицу"],["ARF_FORM_5","ID <pk>","Адресный листок (Форма 5)"]]},
+{id:"1.3",g:"doc",n:"Гражданство",hubs:["CORE_PERSON_CASE","CORE_DOCUMENT","DICT_COMMON"],t:[["CIT_CASE","ID <pk>","Дело по гражданству"],["CIT_QUEST_ACQN","ID <pk>","Заявление о приёме"],["DICT_CITIZENSHIP","ID <pk>","Справочник гражданства"]]},
+{id:"1.4",g:"core",n:"Подсистема администрирования",hubs:["DEPARTMENT","USERS","DICT_COMMON"],t:[["DEPARTMENT","ID <pk>","Подразделение ФМС"],["USERS","ID <pk>","Пользователи системы"],["ROLE","ID <pk>","Роли и права доступа"],["AUD_AUTHENTICATION","ID <pk>","Аудит сессий"]]},
+{id:"1.5",g:"core",n:"Юридическое лицо",hubs:["CORE_CASE","CORE_DOCUMENT","DEPARTMENT"],t:[["ORGANIZATION","ID <pk>","Карточка юрлица"],["ORGANIZATIONDATA","ID <pk>","Реквизиты (ИНН/ОГРН)"],["ORG_REG_CASE","CASE_ID <pk>","Регистрационное дело ЮЛ"]]},
+{id:"1.7",g:"core",n:"Нормативно-справочная информация",hubs:["DICT_COMMON","CORE_ADDRESS"],t:[["DICT_COMMON","ID <pk>","Единый классификатор НСИ"],["DICT_OKATO","ID <pk>","Справочник ОКАТО"],["DICT_COUNTRY","ID <pk>","Справочник стран"]]},
+{id:"1.6",g:"core",n:"Физическое лицо",hubs:["CORE_PERSON","CORE_PERSONDATA","CORE_ADDRESS","CORE_DOCUMENT"],t:[["CORE_PERSON","ID <pk>","Базовая запись физлица"],["CORE_PERSONDATA","ID <pk>","Персональные данные (ФИО, ДР)"],["CORE_PERSON_ADDRESS","ID <pk>","Адреса физлица"]]},
+{id:"1.7",g:"core",n:"Нормативно-справочная информация",hubs:["DICT_COMMON","CORE_ADDRESS"],t:[["DICT_COMMON","ID <pk>","Единый классификатор НСИ"],["DICT_OKATO","ID <pk>","Справочник ОКАТО"],["DICT_COUNTRY","ID <pk>","Справочник стран"]]},
+{id:"1.8",g:"ext",n:"Внешнее инф. взаимодействие",hubs:["CORE_CASE","CORE_PERSONDATA","CORE_DOCUMENT"],t:[["EXS_SYSTEM","ID <pk>","Внешние системы"],["ICHG_INTERCHANGE","ID <pk>","Сеанс обмена"],["ICHG_MESSAGE","ID <pk>","Сообщения обмена"],["EXS_CASE_REQUEST","XPR_REQUEST_ID <pk>","Запросы в СМЭВ/СК"]]},
+{id:"1.9",g:"doc",n:"Заграничный паспорт",hubs:["CORE_PERSON_CASE","CORE_DOCUMENT","DICT_COMMON"],t:[["FP_CASE","ID <pk>","Дело загранпаспорта"],["FP_CASE_ISSUANCE","ID <pk>","Выдача загранпаспорта"],["FP_CASE_LOSS","ID <pk>","Утрата загранпаспорта"]]},
+{id:"1.10",g:"ext",n:"Запросы во внешние системы",hubs:["CORE_PERSONDATA","CORE_DOCUMENT","USERS"],t:[["SX_TASK","ID <pk>","Задача взаимодействия с СК"],["SX_CHARGE","ID <pk>","Начисления ГИС ГМП"],["ICHG_MESSAGE","ID <pk>","Сообщение обмена"]]},
+{id:"1.11",g:"doc",n:"Приглашения",hubs:["CORE_PERSON_CASE","CORE_DOCUMENT","CORE_ADDRESS"],t:[["INV_CASE","ID <pk>","Дело приглашения"],["INV_INVITATION","ID <pk>","Приглашение на въезд"],["INV_DECISION","ID <pk>","Решение по приглашению"]]},
+{id:"1.12",g:"mig",n:"Трудовая миграция",hubs:["CORE_PERSON_CASE","CORE_DOCUMENT","DICT_COMMON"],t:[["LM_RNR_CASE","ID <pk>","Разрешение на работу"],["LM_PATENT_CASE","ID <pk>","Патент на работу"],["LM_NOTIFICATION","ID <pk>","Уведомление о привлечении"]]},
+{id:"1.13",g:"mig",n:"Миграционный учёт",hubs:["CORE_PERSON_CASE","CORE_DOCUMENT","CORE_ADDRESS"],t:[["MIG_CASE_STAYINGPLACE","ID <pk>","Учёт по месту пребывания"],["MIG_MIGRATION_CARD","MCD_ID <pk>","Миграционная карта"],["MIG_FRONTIER_DATA","MFD_ID <pk>","Пересечение границы"]]},
+{id:"1.14",g:"adm",n:"Платёжный документ",hubs:["CORE_CASE","CORE_PERSONDATA","DEPARTMENT"],t:[["CORE_PAYDOC","ID <pk>","Платёжный документ"],["CORE_PAYDOC_CHARGE","CPC_ID <pk>","Начисление по делу"],["CORE_PAYDOC_REFUND","ID <pk>","Возврат платежа"]]},
+{id:"1.15",g:"mig",n:"Регистрационный учёт",hubs:["CORE_PERSON_CASE","CORE_ADDRESS","DICT_COMMON"],t:[["REG_CASE","ID <pk>","Дело рег. учёта РФ"],["REG_CASE_RLIVINGPLACE","ID <pk>","По месту жительства"],["REG_CASE_RSTAYINGPLACE","ID <pk>","По месту пребывания"]]},
+{id:"1.16",g:"mig",n:"Разрешение на врем. проживание",hubs:["CORE_PERSON_CASE","DICT_COMMON"],t:[["RES_CASE","ID <pk>","Дело оформления РВП"],["RES_DECISION","CASE_ID <pk>","Решение по РВП"]]},
+{id:"1.17",g:"doc",n:"Убежище",hubs:["CORE_PERSONDATA","DICT_COMMON"],t:[["RFG_INIT_PERSONDATA","ID <pk>","Анкета заявителя"],["RFG_INIT_APPEAL","ID <pk>","Ходатайство о статусе беженца"]]},
+{id:"1.18",g:"doc",n:"Российский паспорт",hubs:["CORE_PERSON_CASE","CORE_DOCUMENT","CORE_ADDRESS"],t:[["RP_CASE","ID <pk>","Дело паспорта РФ"],["RP_ISSUANCE_CASE","ID <pk>","Выдача/замена паспорта РФ"],["RP_LOSSORTHEFT_CASE","ID <pk>","Утрата/хищение паспорта РФ"]]},
+{id:"1.19",g:"mig",n:"Вид на жительство",hubs:["CORE_PERSON_CASE","DICT_COMMON"],t:[["RSP_CASE","ID <pk>","Дело оформления ВНЖ"],["RSP_DECISION","ID <pk>","Решение по ВНЖ"]]},
+{id:"1.20",g:"adm",n:"Сигналы",hubs:["CORE_CASE","CORE_PERSON","USERS"],t:[["SGN_SIGNAL","SGN_ID <pk>","Сигнал / сторожевой контроль"],["SGN_PERSON_DATA","SPD_SGN_ID <pk>","Установочные данные"]]},
 {id:"1.21",g:"core",n:"Управление пользователями",hubs:["DEPARTMENT","USERS"],t:[["USERS_ROLE","USERS_ID, ROLES_ID <pk>","Связь пользователей и ролей"],["USER_ATTRIBUTE_VALUE","UAV_USER_ID <pk>","Атрибуты пользователя"]]},
-{id:"1.22",g:"doc",n:"Визы",hubs:["CORE_PERSON_CASE","CORE_DOCUMENT","DICT_COMMON"],t:[["VISA_CASE","ID NUMBER <pk>","Визовое дело"],["VISA_VISA","ID NUMBER <pk>","Оформленная виза"]]},
-{id:"1.23",g:"core",n:"Операционно-статусная модель",hubs:["CORE_CASE","CORE_PERSON","CORE_DOCUMENT","DEPARTMENT"],t:[["CORE_CASE","ID NUMBER <pk>","Универсальное дело (ядро)"],["CORE_PERSON_CASE","ID NUMBER <pk>","Связь дела и физлица"],["CORE_OPERATION","ID NUMBER <pk>","Операция по делу"],["OPERATION_STATE_STATUS","OPERATION_ID <pk>","Матрица переходов статусов"]]},
-{id:"1.24",g:"adm",n:"Учёт бланков",hubs:["CORE_CASE","DEPARTMENT","USERS"],t:[["BLANK","BLK_ID NUMBER <pk>","Бланк строгой отчётности"],["BLANK_PROCESS","BLP_ID NUMBER <pk>","Операция движения бланка"],["CORE_DOCUMENT_DESTRUCTION","ID NUMBER <pk>","Акт уничтожения документов"]]},
-{id:"1.25",g:"ext",n:"Загрузка данных и витрины ФХД",hubs:["CORE_PERSONDATA","CORE_DOCUMENT"],t:[["STG_LOAD_PROCESS","SLP_ID NUMBER <pk>","Процесс загрузки в ФХД"],["FHD_PERSONDATA_DOCUMENT","FPD_ID NUMBER <pk>","Витрина документов физлиц"],["FHD_PERSONDATA_REGISTRATION","FPR_ID NUMBER <pk>","Витрина регистраций физлиц"]]},
-{id:"1.26",g:"ext",n:"Вспомогательные подсистемы ФХД",hubs:["DICT_COMMON"],t:[["SX_REQUEST","REQ_ID NUMBER <pk>","Веерный запрос к региональным ППО"],["SX_RESPONSE_UMMS","RSP_ID NUMBER <pk>","Ответ от регионального сегмента УММС"],["FHD_UPDATE_LOG","UPD_ID NUMBER <pk>","Журнал обновлений ФХД"]]}
+{id:"1.22",g:"doc",n:"Визы",hubs:["CORE_PERSON_CASE","CORE_DOCUMENT","DICT_COMMON"],t:[["VISA_CASE","ID <pk>","Визовое дело"],["VISA_VISA","ID <pk>","Оформленная виза"]]},
+{id:"1.23",g:"core",n:"Операционно-статусная модель",hubs:["CORE_CASE","CORE_PERSON","CORE_DOCUMENT","DEPARTMENT"],t:[["CORE_CASE","ID <pk>","Универсальное дело (ядро)"],["CORE_PERSON_CASE","ID <pk>","Связь дела и физлица"],["CORE_OPERATION","ID <pk>","Операция по делу"],["OPERATION_STATE_STATUS","OPERATION_ID <pk>","Матрица переходов"]]},
+{id:"1.24",g:"adm",n:"Учёт бланков",hubs:["CORE_CASE","DEPARTMENT","USERS"],t:[["BLANK","BLK_ID <pk>","Бланк строгой отчётности"],["BLANK_PROCESS","BLP_ID <pk>","Движение бланка"],["CORE_DOCUMENT_DESTRUCTION","ID <pk>","Акт уничтожения"]]},
+{id:"1.25",g:"ext",n:"Загрузка данных и витрины ФХД",hubs:["CORE_PERSONDATA","CORE_DOCUMENT"],t:[["STG_LOAD_PROCESS","SLP_ID <pk>","Процесс загрузки в ФХД"],["FHD_PERSONDATA_DOCUMENT","FPD_ID <pk>","Витрина документов ФХД"],["FHD_PERSONDATA_REGISTRATION","FPR_ID <pk>","Витрина регистраций ФХД"]]},
+{id:"1.26",g:"ext",n:"Вспомогательные подсистемы ФХД",hubs:["DICT_COMMON"],t:[["SX_REQUEST","REQ_ID <pk>","Веерный запрос к рег. ППО"],["SX_RESPONSE_UMMS","RSP_ID <pk>","Ответ от рег. УММС"],["FHD_UPDATE_LOG","UPD_ID <pk>","Журнал обновлений ФХД"]]}
 ];
 let sel="1.23",grp="all",qry="";
 function draw(){
-  const cur=M.find(x=>x.id===sel);
-  const relM=M.filter(x=>x.id!==sel&&x.hubs.some(h=>cur.hubs.includes(h)));
+  const cur=M.find(x=>x.id===sel), relM=M.filter(x=>x.id!==sel&&x.hubs.some(h=>cur.hubs.includes(h)));
   document.getElementById("grid").innerHTML=M.map(m=>{
-    const okG=grp==="all"||m.g===grp;
-    const s=qry.trim().toLowerCase();
+    const okG=grp==="all"||m.g===grp, s=qry.trim().toLowerCase();
     const okQ=!s||m.n.toLowerCase().includes(s)||m.id.includes(s)||m.t.some(r=>r[0].toLowerCase().includes(s));
     const linked=m.id===sel||relM.some(r=>r.id===m.id);
     const cls="card"+(m.id===sel?" sel":"")+((!okG||!okQ||(!linked&&grp==="all"&&!s))?" dim":"");
     return `<div class="${cls}" onclick="sel='${m.id}';draw()"><span class="tag">${m.id}</span> <b>${m.n}</b><div style="font-size:.75rem;color:#94a3b8;margin-top:4px">${m.t.map(x=>x[0]).join(", ")}</div></div>`;
   }).join("");
   const rows=cur.t.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("");
-  const links=relM.map(r=>{const shared=r.hubs.filter(h=>cur.hubs.includes(h)).join(", ");return `<div>• <b>${r.id} ${r.n}</b> <span style="color:#94a3b8">(через ${shared})</span></div>`;}).join("");
-  document.getElementById("info").innerHTML=`<h3>${cur.id}. ${cur.n}</h3><div class="sub">Сквозные узлы ядра: <b>${cur.hubs.join(", ")}</b></div>`+
-    `<table><tr><th>Таблица</th><th>Ключ / тип</th><th>Назначение</th></tr>${rows}</table>`+
-    `<h4 style="margin:12px 0 6px;font-size:.85rem;color:#38bdf8">Связанные модули (${relM.length}):</h4><div style="font-size:.78rem;line-height:1.5">${links}</div>`;
+  const links=relM.map(r=>`<div>• <b>${r.id} ${r.n}</b> (${r.hubs.filter(h=>cur.hubs.includes(h)).join(", ")})</div>`).join("");
+  document.getElementById("info").innerHTML=`<h3>${cur.id}. ${cur.n}</h3><div class="sub">Узлы: <b>${cur.hubs.join(", ")}</b></div><table><tr><th>Таблица</th><th>Ключ</th><th>Назначение</th></tr>${rows}</table><h4 style="margin:10px 0 6px;font-size:.85rem;color:#38bdf8">Связанные модули (${relM.length}):</h4><div style="font-size:.78rem">${links}</div>`;
 }
 document.querySelectorAll("button[data-g]").forEach(b=>b.onclick=()=>{document.querySelectorAll("button[data-g]").forEach(x=>x.classList.remove("act"));b.classList.add("act");grp=b.dataset.g;draw();});
 document.getElementById("q").oninput=e=>{qry=e.target.value;draw();};
