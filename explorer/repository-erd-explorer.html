@@ -1,15 +1,16 @@
 <!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><title>Repository ERD — 24 таблицы (V001 + V002)</title>
-<style>body{font-family:system-ui,sans-serif;background:#0f172a;color:#f1f5f9;margin:0;padding:18px}
-h2{margin:0 0 4px;font-size:1.15rem}.sub{color:#94a3b8;font-size:.82rem;margin-bottom:12px}
+<style>body{font-family:system-ui,sans-serif;background:#f8f7f3;color:#1e242b;margin:0;padding:18px}
+h2{margin:0 0 4px;font-size:1.15rem}.sub{color:#5f6873;font-size:.82rem;margin-bottom:12px}
 .bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
-input{background:#1e293b;border:1px solid #334155;color:#fff;padding:6px 10px;border-radius:6px;min-width:220px}
-button{background:#1e293b;border:1px solid #334155;color:#cbd5e1;padding:5px 10px;border-radius:6px;cursor:pointer;font-size:.78rem}
-button.act{border-color:#38bdf8;color:#38bdf8;background:rgba(56,189,248,.12)}
+input{background:#fff;border:1px solid #d8d1c3;color:#1e242b;padding:6px 10px;border-radius:6px;min-width:220px}
+button{background:#fff;border:1px solid #d8d1c3;color:#1e242b;padding:5px 10px;border-radius:6px;cursor:pointer;font-size:.78rem;font-weight:600}
+button.act{border-color:#2b7de9;color:#2b7de9;background:rgba(43,125,233,.08)}
 .lay{display:grid;grid-template-columns:1.35fr 1fr;gap:16px}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;align-content:start}
-.card{background:#1e293b;border:1.5px solid #334155;border-radius:8px;padding:10px;cursor:pointer}.card.sel{border-color:#38bdf8}.card.dim{opacity:.25}
-.pnl{background:#162032;border:1px solid #334155;border-radius:8px;padding:14px;position:sticky;top:14px}
-table{width:100%;border-collapse:collapse;margin-top:8px;font-size:.78rem}th,td{border-bottom:1px solid #334155;padding:5px;text-align:left}
-.chk{color:#fbbf24;font-size:.78rem;margin:6px 0}@media(max-width:860px){.lay{grid-template-columns:1fr}}</style></head><body>
+.card{background:#fff;border:1.5px solid #e2e0d8;border-radius:8px;padding:10px;cursor:pointer}.card.sel{border-color:#2b7de9;box-shadow:0 4px 12px rgba(43,125,233,.12)}.card.dim{opacity:.35}
+.pnl{background:#fff;border:1px solid #e2e0d8;border-radius:8px;padding:14px;position:sticky;top:14px}
+table{width:100%;border-collapse:collapse;margin-top:8px;font-size:.78rem}th,td{border-bottom:1px solid #e2e0d8;padding:5px;text-align:left}
+.tag{background:#eef4fc;color:#2b7de9;padding:2px 6px;border-radius:4px;font-size:.7rem;font-weight:700}.chk{color:#b45309;font-size:.78rem;margin:6px 0}
+@media(max-width:860px){.lay{grid-template-columns:1fr}}</style></head><body>
 <h2>Repository ERD — 24 прикладные таблицы (V001 + V002)</h2>
 <div class="sub">Интерактивная схема PostgreSQL (без flyway_schema_history) · Клик по таблице подсвечивает внешние ключи V002</div>
 <div class="bar"><input id="q" placeholder="Поиск таблицы или поля (person, fias_guid, mrz)...">
@@ -61,11 +62,11 @@ function draw(){
     const okG=grp==="all"||t.g===grp, s=qry.trim().toLowerCase();
     const okQ=!s||t.id.includes(s)||t.d.toLowerCase().includes(s)||t.f.some(r=>r[0].includes(s));
     const dim=(!okG||!okQ)||(grp==="all"&&!s&&!linked.has(t.id));
-    return `<div class="card ${t.id===sel?"sel":""} ${dim?"dim":""}" onclick="sel='${t.id}';draw()"><b>${t.id}</b><div style="font-size:.75rem;color:#94a3b8;margin-top:3px">${t.d}</div></div>`;
+    return `<div class="card ${t.id===sel?"sel":""} ${dim?"dim":""}" onclick="sel='${t.id}';draw()"><b>${t.id}</b><div style="font-size:.75rem;color:#5f6873;margin-top:3px">${t.d}</div></div>`;
   }).join("");
   const cur=T.find(x=>x.id===sel);
   const chks=cur.c.map(x=>`<div class="chk">✔ ${x}</div>`).join("");
-  const links=rel.map(r=>`<div>• <b>${r[0]}</b> → <b>${r[1]}</b> <span style="color:#94a3b8">(${r[2]})</span></div>`).join("");
+  const links=rel.map(r=>`<div>• <b>${r[0]}</b> → <b>${r[1]}</b> <span style="color:#5f6873">(${r[2]})</span></div>`).join("");
   const rows=cur.f.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("");
   document.getElementById("info").innerHTML=`<h3>${cur.id}</h3><div class="sub">${cur.d}</div>${chks}<div style="font-size:.78rem;margin:8px 0">${links}</div><table><tr><th>Столбец</th><th>Тип / Ключ</th><th>Описание</th></tr>${rows}</table>`;
 }
