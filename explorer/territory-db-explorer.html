@@ -27,7 +27,6 @@ const M=[
 {id:"1.5",g:"core",n:"Юридическое лицо",hubs:["CORE_CASE","CORE_DOCUMENT","DEPARTMENT"],t:[["ORGANIZATION","ID <pk>","Карточка юрлица"],["ORGANIZATIONDATA","ID <pk>","Реквизиты (ИНН/ОГРН)"],["ORG_REG_CASE","CASE_ID <pk>","Регистрационное дело ЮЛ"]]},
 {id:"1.7",g:"core",n:"Нормативно-справочная информация",hubs:["DICT_COMMON","CORE_ADDRESS"],t:[["DICT_COMMON","ID <pk>","Единый классификатор НСИ"],["DICT_OKATO","ID <pk>","Справочник ОКАТО"],["DICT_COUNTRY","ID <pk>","Справочник стран"]]},
 {id:"1.6",g:"core",n:"Физическое лицо",hubs:["CORE_PERSON","CORE_PERSONDATA","CORE_ADDRESS","CORE_DOCUMENT"],t:[["CORE_PERSON","ID <pk>","Базовая запись физлица"],["CORE_PERSONDATA","ID <pk>","Персональные данные (ФИО, ДР)"],["CORE_PERSON_ADDRESS","ID <pk>","Адреса физлица"]]},
-{id:"1.7",g:"core",n:"Нормативно-справочная информация",hubs:["DICT_COMMON","CORE_ADDRESS"],t:[["DICT_COMMON","ID <pk>","Единый классификатор НСИ"],["DICT_OKATO","ID <pk>","Справочник ОКАТО"],["DICT_COUNTRY","ID <pk>","Справочник стран"]]},
 {id:"1.8",g:"ext",n:"Внешнее инф. взаимодействие",hubs:["CORE_CASE","CORE_PERSONDATA","CORE_DOCUMENT"],t:[["EXS_SYSTEM","ID <pk>","Внешние системы"],["ICHG_INTERCHANGE","ID <pk>","Сеанс обмена"],["ICHG_MESSAGE","ID <pk>","Сообщения обмена"],["EXS_CASE_REQUEST","XPR_REQUEST_ID <pk>","Запросы в СМЭВ/СК"]]},
 {id:"1.9",g:"doc",n:"Заграничный паспорт",hubs:["CORE_PERSON_CASE","CORE_DOCUMENT","DICT_COMMON"],t:[["FP_CASE","ID <pk>","Дело загранпаспорта"],["FP_CASE_ISSUANCE","ID <pk>","Выдача загранпаспорта"],["FP_CASE_LOSS","ID <pk>","Утрата загранпаспорта"]]},
 {id:"1.10",g:"ext",n:"Запросы во внешние системы",hubs:["CORE_PERSONDATA","CORE_DOCUMENT","USERS"],t:[["SX_TASK","ID <pk>","Задача взаимодействия с СК"],["SX_CHARGE","ID <pk>","Начисления ГИС ГМП"],["ICHG_MESSAGE","ID <pk>","Сообщение обмена"]]},
@@ -46,7 +45,6 @@ const M=[
 {id:"1.23",g:"core",n:"Операционно-статусная модель",hubs:["CORE_CASE","CORE_PERSON","CORE_DOCUMENT","DEPARTMENT"],t:[["CORE_CASE","ID <pk>","Универсальное дело (ядро)"],["CORE_PERSON_CASE","ID <pk>","Связь дела и физлица"],["CORE_OPERATION","ID <pk>","Операция по делу"],["OPERATION_STATE_STATUS","OPERATION_ID <pk>","Матрица переходов"]]},
 {id:"1.24",g:"adm",n:"Учёт бланков",hubs:["CORE_CASE","DEPARTMENT","USERS"],t:[["BLANK","BLK_ID <pk>","Бланк строгой отчётности"],["BLANK_PROCESS","BLP_ID <pk>","Движение бланка"],["CORE_DOCUMENT_DESTRUCTION","ID <pk>","Акт уничтожения"]]},
 {id:"1.25",g:"ext",n:"Загрузка данных и витрины ФХД",hubs:["CORE_PERSONDATA","CORE_DOCUMENT"],t:[["STG_LOAD_PROCESS","SLP_ID <pk>","Процесс загрузки в ФХД"],["FHD_PERSONDATA_DOCUMENT","FPD_ID <pk>","Витрина документов ФХД"],["FHD_PERSONDATA_REGISTRATION","FPR_ID <pk>","Витрина регистраций ФХД"]]},
-{id:"1.26",g:"ext",n:"Вспомогательные подсистемы ФХД",hubs:["DICT_COMMON"],t:[["SX_REQUEST","REQ_ID <pk>","Веерный запрос к рег. ППО"],["SX_RESPONSE_UMMS","RSP_ID <pk>","Ответ от рег. УММС"],["FHD_UPDATE_LOG","UPD_ID <pk>","Журнал обновлений ФХД"]]}
 ];
 let sel="1.23",grp="all",qry="";
 function draw(){
