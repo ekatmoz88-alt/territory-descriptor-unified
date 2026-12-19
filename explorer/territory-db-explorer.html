@@ -27,7 +27,7 @@ td b{font-family:"JetBrains Mono",monospace;font-size:.78rem;color:#1d4ed8}
 <h2>ППО «Территория» — Карта ИБ (18387502.425530.9-4757-6.П6.02.01-М)</h2>
 <div class="sub">As-Specified модель Oracle (26 модулей) · Клик по карточке подсвечивает связи через CORE_* и DICT_*</div>
 <div class="bar"><input id="q" placeholder="Поиск модуля или таблицы..."><button class="act" data-g="all">Все (26)</button><button data-g="core">Ядро и НСИ</button><button data-g="mig">Миграция и учёт</button><button data-g="doc">Документы и визы</button><button data-g="adm">Адм. и бланки</button><button data-g="ext">Обмен и ФХД</button></div>
-<div class="layout"><div class="grid" id="grid"></div><div class="panel" id="info"></div></div><script>
+<div class="lay"><div class="grid" id="grid"></div><div class="pnl" id="info"></div></div><script>
 const M=[
 {id:"1.1",g:"adm",n:"Административная практика",hubs:["CORE_CASE","CORE_PERSON_CASE","DICT_COMMON"],t:[["AP_OFFENCE_CASE","ID <pk>","Дело об адм. правонарушении"],["AP_OFFENCE_PERSON_CASE","ID <pk>","Фигурант правонарушения"],["RESTR_CASE","ID <pk>","Ограничение въезда/выезда"]]},
 {id:"1.2",g:"mig",n:"Адресно-справочная работа",hubs:["CORE_PERSON","CORE_PERSONDATA","CORE_ADDRESS"],t:[["ARF_IND_CASE","ID <pk>","Запрос по физлицу"],["ARF_JUR_CASE","ID <pk>","Запрос по юрлицу"],["ARF_FORM_5","ID <pk>","Адресный листок (Форма 5)"]]},
