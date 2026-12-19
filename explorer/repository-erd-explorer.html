@@ -1,0 +1,75 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><title>Repository ERD — 24 таблицы (V001 + V002)</title>
+<style>body{font-family:system-ui,sans-serif;background:#0f172a;color:#f1f5f9;margin:0;padding:18px}
+h2{margin:0 0 4px;font-size:1.15rem}.sub{color:#94a3b8;font-size:.82rem;margin-bottom:12px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+input{background:#1e293b;border:1px solid #334155;color:#fff;padding:6px 10px;border-radius:6px;min-width:220px}
+button{background:#1e293b;border:1px solid #334155;color:#cbd5e1;padding:5px 10px;border-radius:6px;cursor:pointer;font-size:.78rem}
+button.act{border-color:#38bdf8;color:#38bdf8;background:rgba(56,189,248,.12)}
+.lay{display:grid;grid-template-columns:1.35fr 1fr;gap:16px}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;align-content:start}
+.card{background:#1e293b;border:1.5px solid #334155;border-radius:8px;padding:10px;cursor:pointer}.card.sel{border-color:#38bdf8}.card.dim{opacity:.25}
+.pnl{background:#162032;border:1px solid #334155;border-radius:8px;padding:14px;position:sticky;top:14px}
+table{width:100%;border-collapse:collapse;margin-top:8px;font-size:.78rem}th,td{border-bottom:1px solid #334155;padding:5px;text-align:left}
+.chk{color:#fbbf24;font-size:.78rem;margin:6px 0}@media(max-width:860px){.lay{grid-template-columns:1fr}}</style></head><body>
+<h2>Repository ERD — 24 прикладные таблицы (V001 + V002)</h2>
+<div class="sub">Интерактивная схема PostgreSQL (без flyway_schema_history) · Клик по таблице подсвечивает внешние ключи V002</div>
+<div class="bar"><input id="q" placeholder="Поиск таблицы или поля (person, fias_guid, mrz)...">
+<button class="act" data-g="all">Все (24)</button><button data-g="ref">Справочники (3)</button><button data-g="core">Ядро и досье (6)</button><button data-g="stamp">Штампы паспорта (5)</button><button data-g="print">Печать и бланки (2)</button><button data-g="sync">Обмен ВБД и аудит (8)</button></div>
+<div class="lay"><div class="grid" id="grid"></div><div class="pnl" id="info"></div></div><script>
+const T=[
+{id:"ref_document_type",g:"ref",d:"Справочник типов документов",c:[],f:[["id","SERIAL PK",""],["name","VARCHAR(255)","NOT NULL"]]},
+{id:"ref_document_reason",g:"ref",d:"Справочник причин выдачи",c:[],f:[["id","SERIAL PK",""],["name","VARCHAR(255)","NOT NULL"]]},
+{id:"ref_department",g:"ref",d:"Справочник подразделений",c:[],f:[["id","SERIAL PK",""],["code","VARCHAR(20)","Код подразделения"],["name","VARCHAR(500)","Наименование"],["region_code","VARCHAR(10)","Код региона"]]},
+{id:"person",g:"core",d:"Карточка физического лица",c:["CHECK (gender IN ('M','F'))"],f:[["id","BIGSERIAL PK",""],["external_ir_id","BIGINT","ID во внешнем ИР"],["last_name / first_name","VARCHAR(100)","ФИО"],["birth_date / death_date","DATE","Даты жизни"],["inn","VARCHAR(12)","ИНН"],["is_hidden / need_external_sync","BOOLEAN","Флаги"]]},
+{id:"document",g:"core",d:"Документ (паспорт / УДЛ)",c:["CHECK (NOT (has_mrz AND issue_date < 2011-07-01))"],f:[["id","BIGSERIAL PK",""],["person_id","BIGINT FK","-> person(id) CASCADE"],["doc_type_id","INT FK","-> ref_document_type(id)"],["department_id","INT FK","-> ref_department(id)"],["reason_id","INT FK","-> ref_document_reason(id)"],["series / number","VARCHAR","Серия и номер"],["mrz_line_1 / 2","VARCHAR(44)","Машиночитаемая зона"],["extra_attributes","JSONB","Доп. атрибуты"]]},
+{id:"document_operation",g:"core",d:"Операции по документу",c:[],f:[["id","BIGSERIAL PK",""],["document_id","BIGINT FK","-> document(id) CASCADE"],["operation_date","DATE","Дата операции"],["operation_name","VARCHAR(500)","Наименование"]]},
+{id:"person_relation",g:"core",d:"Родственные и семейные связи",c:["CHECK (related_gender IN ('M','F'))"],f:[["id","BIGSERIAL PK",""],["person_id","BIGINT FK","-> person(id) CASCADE"],["relation_type","VARCHAR(50)","Тип связи"],["related_fio","VARCHAR(300)","ФИО родственника"],["act_number","VARCHAR(50)","Номер акта"]]},
+{id:"address_registration",g:"core",d:"Адресная регистрация",c:[],f:[["id","BIGSERIAL PK",""],["person_id","BIGINT FK","-> person(id) CASCADE"],["reg_type","VARCHAR(100)","Тип регистрации"],["full_address","VARCHAR(1000)","Полный адрес"],["fias_guid","UUID","Идентификатор ФИАС"]]},
+{id:"dossier_case",g:"core",d:"Дела досье",c:[],f:[["id","BIGSERIAL PK",""],["person_id","BIGINT FK","-> person(id) CASCADE"],["case_number","VARCHAR(100)","Номер дела"],["status / status_date","VARCHAR / DATE","Статус дела"],["case_type","VARCHAR(500)","Вид дела"]]},
+{id:"dossier_signal",g:"core",d:"Сигналы и отметки досье",c:[],f:[["id","BIGSERIAL PK",""],["person_id","BIGINT FK","-> person(id) CASCADE"],["entity_type / entity_id","VARCHAR / BIGINT","Целевая сущность"],["signal_type / message","VARCHAR","Тип и сообщение"]]},
+{id:"passport_stamp_registration",g:"stamp",d:"Штамп о регистрации (стр. 5–12)",c:["page_number BETWEEN 5 AND 12","form_code IN ('5П','7П','9П')"],f:[["id","BIGSERIAL PK",""],["document_id","BIGINT FK","-> document(id) CASCADE"],["page_number / orientation","INT / VARCHAR","Страница и ориентация"],["form_code / stamp_date","VARCHAR / DATE","Форма и дата"],["fias_guid","UUID","ФИАС адреса"]]},
+{id:"passport_stamp_military",g:"stamp",d:"Штамп воинской обязанности (стр. 13)",c:["page_number = 13","form_code = '11П'"],f:[["id","BIGSERIAL PK",""],["document_id","BIGINT FK","-> document(id) CASCADE"],["page_number","INT","По умолчанию 13"],["stamp_date / dept_code","DATE / VARCHAR","Дата и код"]]},
+{id:"passport_stamp_marriage",g:"stamp",d:"Штамп о браке (стр. 14–15)",c:["page_number IN (14, 15)","form_code IN ('13П','15П')"],f:[["id","BIGSERIAL PK",""],["document_id","BIGINT FK","-> document(id) CASCADE"],["spouse_fio","VARCHAR(300)","ФИО супруга"],["zags_name / act_number","VARCHAR","ЗАГС и номер акта"]]},
+{id:"passport_stamp_children",g:"stamp",d:"Сведения о детях (стр. 17)",c:["page_number = 17","child_gender IN ('M','F')"],f:[["id","BIGSERIAL PK",""],["document_id","BIGINT FK","-> document(id) CASCADE"],["child_fio","VARCHAR(300)","ФИО ребёнка"],["child_birth_date","DATE","Дата рождения"]]},
+{id:"passport_stamp_prev_docs",g:"stamp",d:"Ранее выданные паспорта (стр. 19)",c:["page_number = 19","form_code = '16П'"],f:[["id","BIGSERIAL PK",""],["document_id","BIGINT FK","-> document(id) CASCADE"],["prev_doc_series / number","VARCHAR","Серия и номер"],["issue_date","DATE","Дата выдачи"]]},
+{id:"print_page_state",g:"print",d:"Состояние печати страниц паспорта",c:["page_number BETWEEN 2 AND 19","UNIQUE (document_id, page_number)"],f:[["id","BIGSERIAL PK",""],["document_id","BIGINT FK","-> document(id) CASCADE"],["page_number / print_count","INT","Страница и счётчик"],["is_fixed","BOOLEAN","Признак фиксации"]]},
+{id:"used_blank_journal",g:"print",d:"Журнал использованных бланков",c:["blank_series ~ '^[0-9]{4}$'","blank_number ~ '^[0-9]{6}$'","UNIQUE (blank_series, blank_number)"],f:[["id","BIGSERIAL PK",""],["document_id","BIGINT FK","-> document(id) SET NULL"],["person_id","BIGINT FK","-> person(id) SET NULL"],["blank_series / number","VARCHAR(4/6)","Серия и номер бланка"],["is_spoiled","BOOLEAN","Признак порчи"]]},
+{id:"export_batch",g:"sync",d:"Пакеты выгрузки",c:[],f:[["id","BIGSERIAL PK",""],["task_number","VARCHAR(50)","Номер задания"],["approval_date / export_date","TIMESTAMP","Даты согласования и выгрузки"],["processing_stage","INT","Этап обработки"]]},
+{id:"export_batch_person",g:"sync",d:"Связь пакетов выгрузки и персон",c:["PRIMARY KEY (batch_id, person_id)"],f:[["batch_id","BIGINT PK, FK","-> export_batch(id) CASCADE"],["person_id","BIGINT PK, FK","-> person(id) CASCADE"]]},
+{id:"edit_scenario_log",g:"sync",d:"Журнал сценариев редактирования",c:[],f:[["id","BIGSERIAL PK",""],["person_id","BIGINT FK","-> person(id)"],["scenario_code","VARCHAR(20)","Код сценария"],["is_exported_to_vbd","BOOLEAN","Выгружено в ВБД"]]},
+{id:"audit_log",g:"sync",d:"Журнал аудита действий",c:[],f:[["id","BIGSERIAL PK",""],["event_time","TIMESTAMP","Время события"],["user_login / action_type","VARCHAR(100)","Пользователь и действие"],["details","JSONB","Детали операции"]]},
+{id:"vbd_dossier_snapshot",g:"sync",d:"Снимки досье из ВБД (кэш)",c:[],f:[["id","BIGSERIAL PK",""],["person_id","BIGINT FK","-> person(id) CASCADE"],["external_ir_id","BIGINT","ID во внешнем ИР"],["vbd_row_version","VARCHAR(64)","Версия строки ВБД"],["snapshot_payload","JSONB","Снимок данных"]]},
+{id:"gateway_connection_log",g:"sync",d:"Журнал подключений шлюза",c:[],f:[["id","BIGSERIAL PK",""],["mm_client_ip","INET","IP клиента ММ"],["mm_login / operation_type","VARCHAR","Логин и операция"],["is_auth_success","BOOLEAN","Успех авторизации"]]},
+{id:"gateway_dictionary_version",g:"sync",d:"Версии справочников шлюза",c:[],f:[["dict_code","VARCHAR(50) PK","Код справочника"],["version_number","INT","Номер версии"],["updated_at","TIMESTAMP","Дата обновления"]]}
+];
+const FK=[
+["document","person","person_id -> person(id) [CASCADE]"],["document","ref_document_type","doc_type_id -> ref_document_type(id)"],
+["document","ref_department","department_id -> ref_department(id)"],["document","ref_document_reason","reason_id -> ref_document_reason(id)"],
+["document_operation","document","document_id -> document(id) [CASCADE]"],["person_relation","person","person_id -> person(id) [CASCADE]"],
+["address_registration","person","person_id -> person(id) [CASCADE]"],["dossier_case","person","person_id -> person(id) [CASCADE]"],
+["dossier_signal","person","person_id -> person(id) [CASCADE]"],["passport_stamp_registration","document","document_id -> document(id) [CASCADE]"],
+["passport_stamp_military","document","document_id -> document(id) [CASCADE]"],["passport_stamp_marriage","document","document_id -> document(id) [CASCADE]"],
+["passport_stamp_children","document","document_id -> document(id) [CASCADE]"],["passport_stamp_prev_docs","document","document_id -> document(id) [CASCADE]"],
+["print_page_state","document","document_id -> document(id) [CASCADE]"],["used_blank_journal","document","document_id -> document(id) [SET NULL]"],
+["used_blank_journal","person","person_id -> person(id) [SET NULL]"],["export_batch_person","export_batch","batch_id -> export_batch(id) [CASCADE]"],
+["export_batch_person","person","person_id -> person(id) [CASCADE]"],["edit_scenario_log","person","person_id -> person(id)"],
+["vbd_dossier_snapshot","person","person_id -> person(id) [CASCADE]"]
+];
+let sel="document",grp="all",qry="";
+function draw(){
+  const rel=FK.filter(x=>x[0]===sel||x[1]===sel), linked=new Set([sel,...rel.flatMap(x=>[x[0],x[1]])]);
+  document.getElementById("grid").innerHTML=T.map(t=>{
+    const okG=grp==="all"||t.g===grp, s=qry.trim().toLowerCase();
+    const okQ=!s||t.id.includes(s)||t.d.toLowerCase().includes(s)||t.f.some(r=>r[0].includes(s));
+    const dim=(!okG||!okQ)||(grp==="all"&&!s&&!linked.has(t.id));
+    return `<div class="card ${t.id===sel?"sel":""} ${dim?"dim":""}" onclick="sel='${t.id}';draw()"><b>${t.id}</b><div style="font-size:.75rem;color:#94a3b8;margin-top:3px">${t.d}</div></div>`;
+  }).join("");
+  const cur=T.find(x=>x.id===sel);
+  const chks=cur.c.map(x=>`<div class="chk">✔ ${x}</div>`).join("");
+  const links=rel.map(r=>`<div>• <b>${r[0]}</b> → <b>${r[1]}</b> <span style="color:#94a3b8">(${r[2]})</span></div>`).join("");
+  const rows=cur.f.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("");
+  document.getElementById("info").innerHTML=`<h3>${cur.id}</h3><div class="sub">${cur.d}</div>${chks}<div style="font-size:.78rem;margin:8px 0">${links}</div><table><tr><th>Столбец</th><th>Тип / Ключ</th><th>Описание</th></tr>${rows}</table>`;
+}
+document.querySelectorAll("button[data-g]").forEach(b=>b.onclick=()=>{document.querySelectorAll("button[data-g]").forEach(x=>x.classList.remove("act"));b.classList.add("act");grp=b.dataset.g;draw();});
+document.getElementById("q").oninput=e=>{qry=e.target.value;draw();};
+draw();
+</script></body></html>

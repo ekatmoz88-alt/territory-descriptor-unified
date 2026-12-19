@@ -51,3 +51,4 @@
 
 ## Repository
   * [Интерактивная карта ИБ (26 модулей)](explorer/territory-db-explorer.html ':ignore')
+  * [Интерактивная ERD-схема (24 таблицы)](explorer/repository-erd-explorer.html ':ignore')
