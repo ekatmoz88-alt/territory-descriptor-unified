@@ -1,22 +1,28 @@
 <!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><title>ППО «Территория» — Схема БД (26 модулей)</title>
-<style>body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#fff;color:#24292e;margin:0;padding:24px;line-height:1.6}
-h2{margin:0 0 8px;padding-bottom:8px;font-size:1.35rem;font-weight:600;border-bottom:1px solid #eaecef}
-.sub{color:#586069;font-size:.88rem;margin-bottom:16px}
-.bar{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid #eaecef}
-input{background:#fafbfc;border:1px solid #e1e4e8;color:#24292e;padding:6px 10px;border-radius:4px;min-width:240px;font-size:.85rem}
-button{background:#fafbfc;border:1px solid #e1e4e8;color:#24292e;padding:5px 11px;border-radius:4px;cursor:pointer;font-size:.82rem;font-weight:500}
-button.act{border-color:#0366d6;color:#0366d6;background:#f1f8ff;font-weight:600}
+<style>@import url("https://googleapis.com");
+body{font-family:"Inter",-apple-system,BlinkMacSystemFont,sans-serif;background:#f8fafc;color:#0f172a;margin:0;padding:24px;line-height:1.6}
+h2{margin:0 0 6px;font-size:1.35rem;font-weight:700;letter-spacing:-.02em;color:#0f172a}
+.sub{color:#475569;font-size:.88rem;margin-bottom:16px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid #e2e8f0}
+input{background:#ffffff;border:1px solid #cbd5e1;color:#0f172a;padding:7px 12px;border-radius:8px;min-width:240px;font-size:.84rem;font-family:inherit}
+input:focus{outline:none;border-color:#2563eb;box-shadow:0 0 0 3px rgba(37,99,235,.12)}
+button{background:#ffffff;border:1px solid #cbd5e1;color:#334155;padding:6px 12px;border-radius:999px;cursor:pointer;font-size:.8rem;font-weight:600;font-family:inherit;transition:all .15s}
+button:hover{border-color:#94a3b8;background:#f1f5f9}
+button.act{background:#0f172a;border-color:#0f172a;color:#ffffff}
 .lay{display:grid;grid-template-columns:1.25fr 1fr;gap:20px;align-items:start}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.card{background:#fff;border:1px solid #e1e4e8;border-radius:4px;padding:10px 12px;cursor:pointer}
-.card.sel{border-color:#0366d6;background:#f1f8ff;box-shadow:inset 3px 0 0 #0366d6}
-.card.dim{opacity:.38}
-.pnl{background:#fafbfc;border:1px solid #e1e4e8;border-radius:4px;padding:16px;position:sticky;top:16px}
-table{width:100%;border-collapse:collapse;margin-top:10px;font-size:.84rem;background:#fff}
-th,td{border:1px solid #dfe2e5;padding:6px 10px;text-align:left}
-th{background:#f6f8fa;font-weight:600}
-.tag{background:#f1f8ff;color:#0366d6;border:1px solid #c8e1ff;padding:1px 6px;border-radius:3px;font-size:.74rem;font-weight:600}
-.chk,.warn{color:#735c0f;background:#fffbdd;border:1px solid #d9d0a5;padding:6px 10px;border-radius:4px;font-size:.82rem;margin:8px 0}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.card{background:#ffffff;border:1px solid #e2e8f0;border-radius:12px;padding:13px 15px;cursor:pointer;box-shadow:0 1px 3px rgba(15,23,42,.04);transition:all .15s}
+.card:hover{border-color:#93c5fd;box-shadow:0 4px 12px rgba(15,23,42,.06)}
+.card.sel{border-color:#2563eb;background:#eff6ff;box-shadow:0 4px 12px rgba(37,99,235,.1)}
+.card.dim{opacity:.36}
+.pnl{background:#f1f5f9;border:1px solid #cbd5e1;border-radius:12px;padding:18px;position:sticky;top:16px;box-shadow:0 2px 6px rgba(15,23,42,.04)}
+.pnl h3{margin:0 0 4px;font-size:1.05rem;font-weight:700;font-family:"JetBrains Mono",monospace;color:#0f172a}
+table{width:100%;border-collapse:collapse;margin-top:12px;font-size:.82rem;background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;overflow:hidden}
+th{background:#e2e8f0;color:#0f172a;font-weight:600;text-align:left;padding:8px 10px;border-bottom:1px solid #cbd5e1}
+td{border-bottom:1px solid #e2e8f0;padding:7px 10px;color:#334155}
+td b{font-family:"JetBrains Mono",monospace;font-size:.78rem;color:#1d4ed8}
+.tag{background:#e0e7ff;color:#1e40af;padding:2px 7px;border-radius:6px;font-size:.72rem;font-weight:700;font-family:"JetBrains Mono",monospace;margin-right:4px}
+.chk,.warn{color:#92400e;background:#fef3c7;border:1px solid #fcd34d;padding:8px 12px;border-radius:8px;font-size:.8rem;margin:10px 0}
 @media(max-width:860px){.lay{grid-template-columns:1fr}}</style></head><body>
 <h2>ППО «Территория» — Карта ИБ (18387502.425530.9-4757-6.П6.02.01-М)</h2>
 <div class="sub">As-Specified модель Oracle (26 модулей) · Клик по карточке подсвечивает связи через CORE_* и DICT_*</div>
