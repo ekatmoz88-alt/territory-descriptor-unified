@@ -13,4 +13,4 @@
 
 > 📊 **[Открыть интерактивную карту ИБ ППО «Территория» (26 модулей) в отдельной вкладке](../explorer/territory-db-explorer.html)**
 
-<iframe src="explorer/territory-db-explorer.html" title="Интерактивная карта ИБ ППО Территория (26 модулей)" style="width:100%;height:780px;border:1px solid #e2e8f0;border-radius:12px;margin:16px 0;background:#f8fafc" loading="lazy"></iframe>
+<iframe src="../explorer/territory-db-explorer.html" title="Интерактивная карта ИБ ППО Территория (26 модулей)" style="width:100%;height:780px;border:1px solid #e2e8f0;border-radius:12px;margin:16px 0;background:#f8fafc" loading="lazy"></iframe>
