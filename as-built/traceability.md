@@ -8,7 +8,7 @@
 | Локальное хранение SQLite | [Спецификации компонентов](../specs/docs/03-hardware-software.md) | [Компонентные карты](../architecture/component-maps.md) | [SQLite DAL](sqlite-data-layer.md) | ConnectionFactory подтверждает только SQLite DAL |
 | Файловый обмен и MRZ | [Data exchange requirements](../specs/docs/04-data-exchange.md) | [Файловый обмен](../architecture/data-exchange-and-mrz.md) | [Реконструкция исходников](../architecture/data-exchange-and-mrz.md) | Требуется проверять каждый формат по конкретному источнику |
 | Испытания и дефекты | [ПМИ и ТЗ](../specs/README.md) | [Контуры ПОСС/ПОМС/ПОШ ВБД](../architecture/README.md) | [Отчёт и реестр дефектов](../verification/test-report-summary.md) | Статусы перенесены из отчёта от 24.11.2026 |
-| Логическая модель данных | [Требования к данным](../specs/docs/02-functional-subsystems.md) | [Модель данных](../data-model/reconstructed-erd.md) | [DDL / миграции](../data-model/db/migrations/V001__init_tables.sql) | Реконструированная модель PostgreSQL, не production DB |
+| Логическая модель данных | [Требования к данным](../specs/docs/02-functional-subsystems.md) | [Модель данных](../data-model/reconstructed-erd.md) | `DDL / миграции` | Реконструированная модель PostgreSQL, не production DB |
 
 ## Правила трассировки
 

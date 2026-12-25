@@ -81,5 +81,5 @@
 ## Связанные страницы
 
 - [UMMS Descriptor](umms-descriptor-inventory.md)
-- [SQLiteMaps](sources/DbStationary.Data/SQLiteMaps.md)
+- `SQLiteMaps`
 - [SQLite Data Access Layer](sqlite-data-layer.md)

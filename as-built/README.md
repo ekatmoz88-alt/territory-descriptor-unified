@@ -3,15 +3,15 @@
 Раздел фиксирует только то, что подтверждается доступными исходниками, конфигурацией, трассировками и отчётами. Отсутствующие исходники и недоказанные связи явно отмечаются.
 
 - [Обзор фактической реализации и границ компонентов](code-inventory.md)
-- [External Case Service: модели персоны, SOAP-клиент и пробелы доказательств](External Case Service-client.md)
+- [External Case Service: модели персоны, SOAP-клиент и пробелы доказательств](umms-client.md)
 - [MobileClient 1.40 — локальное хранение, SOAP и файловый обмен](module-mobile-as-built.md)
 - [Адресная подсистема — модели, справочник типов и поиск ФИАС](address-subsystem.md)
 - [SQLite Data Access Layer](sqlite-data-layer.md)
 - [DbStationary — реестр исходников и доказательств](evidence/dbstationary-source-register.md)
 - [C# / SQLite Data Access Layer Review](docs/data-access-review.md)
-- [External Case Service: модель данных, идентификаторы, SQLite и файловый обмен](External Case Service-data-model-storage-and-transfer.md)
-- [SQLiteDataReaderEx — чтение типизированных значений](sources/DbStationary.Data/SQLiteDataReaderEx.md)
-- [SQLiteMaps — сопоставление строк SQLite с моделями](sources/DbStationary.Data/SQLiteMaps.md)
+- [External Case Service: модель данных, идентификаторы, SQLite и файловый обмен](umms-data-model-storage-and-transfer.md)
+- `SQLiteDataReaderEx — чтение типизированных значений`
+- `SQLiteMaps — сопоставление строк SQLite с моделями`
 - [OCR и распознавание шрифтов — реконструкция по исходным листингам](docs/ocr-font-recognition-review.md)
 - [SymbolAnalyzator — анализ признаков символа и хэширование](ocr-symbol-analyzer.md)
 - [Обмен файлами и MRZ](../architecture/data-exchange-and-mrz.md)

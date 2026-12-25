@@ -231,5 +231,5 @@ visibleSizeY = visibleSize0Y + Global.OrderY[attempt % Global.AttemptCount]
 ## Связанные страницы
 
 - [OCR и распознавание шрифтов — общая реконструкция](docs/ocr-font-recognition-review.md)
-- [SQLiteMaps — сопоставление SQLite-строк с моделями](sources/DbStationary.Data/SQLiteMaps.md)
+- `SQLiteMaps — сопоставление SQLite-строк с моделями`
 - [Инвентаризация кода](code-inventory.md)

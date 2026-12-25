@@ -10,11 +10,11 @@
 
 | ID | Исходник | Blob SHA | Что подтверждает |
 |---|---|---|---|
-| DBS-SRC-001 | [ConnectionFactory.cs](../sources/DbStationary.Data/ConnectionFactory.cs) | `2ea039820b57a9a3d705a8b7f1858e7350e26563` | Формирование строки подключения, фабричный экземпляр, создание/открытие и возврат connection |
-| DBS-SRC-002 | [SQLiteCommandEx.cs](../sources/DbStationary.Data/SQLiteCommandEx.cs) | `06e2d4f7bc6d544ca8c6c97c6399921218a45b38` | Создание и выполнение команд, области освобождения, reader lifetime, переназначение параметров |
-| DBS-SRC-003 | [SQLiteCommandEx_Params.cs](../sources/DbStationary.Data/SQLiteCommandEx_Params.cs) | `1f5c0eacac989ef46de3d76ad7728afe6cd96023` | Создание параметров и типизированные helper-методы, включая GUID |
-| DBS-SRC-004 | [SQLiteDataReaderEx.cs](../sources/DbStationary.Data/SQLiteDataReaderEx.cs) | `f22f9dd94478e1bffc771ed2a9bce7614e6be70e` | Кэш ordinal, типизированные getter-ы, generic cast и обработка NULL |
-| DBS-SRC-005 | [SQLiteMaps.cs](../sources/DbStationary.Data/SQLiteMaps.cs) | `9d842bd597d06c26f9bf3709930a59d8fe49d119` | Сопоставление полей reader с моделями, формат `CaseGUID`, имена полей `Login`, `Password`, `RoleCode` |
+| DBS-SRC-001 | `ConnectionFactory.cs` | `2ea039820b57a9a3d705a8b7f1858e7350e26563` | Формирование строки подключения, фабричный экземпляр, создание/открытие и возврат connection |
+| DBS-SRC-002 | `SQLiteCommandEx.cs` | `06e2d4f7bc6d544ca8c6c97c6399921218a45b38` | Создание и выполнение команд, области освобождения, reader lifetime, переназначение параметров |
+| DBS-SRC-003 | `SQLiteCommandEx_Params.cs` | `1f5c0eacac989ef46de3d76ad7728afe6cd96023` | Создание параметров и типизированные helper-методы, включая GUID |
+| DBS-SRC-004 | `SQLiteDataReaderEx.cs` | `f22f9dd94478e1bffc771ed2a9bce7614e6be70e` | Кэш ordinal, типизированные getter-ы, generic cast и обработка NULL |
+| DBS-SRC-005 | `SQLiteMaps.cs` | `9d842bd597d06c26f9bf3709930a59d8fe49d119` | Сопоставление полей reader с моделями, формат `CaseGUID`, имена полей `Login`, `Password`, `RoleCode` |
 
 ## Утверждение → доказательство
 

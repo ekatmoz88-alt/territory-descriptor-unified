@@ -30,8 +30,8 @@ UMMS (`umms-web`) рассматривается как внешняя инте�
 
 ## Исходники
 
-- [`UmmsPersonViewModel.cs`](sources/Common.Wpf.ViewModels/UmmsPersonViewModel.cs) — библиотечный исходник от 24.11.2026.
-- [`UmmsSearchPersonResultViewModel.cs`](sources/Common.Wpf.ViewModels/UmmsSearchPersonResultViewModel.cs) — исходник из репозитория.
+- ``UmmsPersonViewModel.cs`` — библиотечный исходник от 24.11.2026.
+- ``UmmsSearchPersonResultViewModel.cs`` — исходник из репозитория.
 
 ## UMMS proxy и расхождение источников
 
