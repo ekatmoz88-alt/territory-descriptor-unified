@@ -1,6 +1,6 @@
 # Logical Architecture & Integration
 
-Архитектурный раздел описывает единый комплекс АРМ и его внутренние контуры. UMMS (`umms-web`) рассматривается как внешняя система / интеграционный сервис, а «Граждане» — как функциональная область обработки досье физических лиц внутри АРМ.
+Архитектурный раздел описывает единый комплекс АРМ и его внутренние контуры. External Case Service (`External Case Service-web`) рассматривается как внешняя система / интеграционный сервис, а «Граждане» — как функциональная область обработки досье физических лиц внутри АРМ.
 
 ## Единая точка входа
 
@@ -11,7 +11,7 @@
 Существующие Mermaid-источники сохранены по прежним путям и подключены ссылками, чтобы не создавать вторые копии диаграмм:
 
 - [Каталог основных архитектурных схем — 10 диаграмм](diagrams.md)
-- [Компонентные карты](component-maps.md). В исходном файле 10 Mermaid-блоков: 7 относятся к архитектуре АРМ/его интеграций (рабочее место, функциональные области, application suite, SQLite DAL, UMMS workflow, component inventory, API-to-database traceability); ещё 3 описывают смежные представления PPO PAK / PPO ID Docs и сохранены в исходном каталоге отдельно.
+- [Компонентные карты](component-maps.md). В исходном файле 10 Mermaid-блоков: 7 относятся к архитектуре АРМ/его интеграций (рабочее место, функциональные области, application suite, SQLite DAL, External Case Service workflow, component inventory, API-to-database traceability); ещё 3 описывают смежные представления PPO PAK / Reference Identity Platform и сохранены в исходном каталоге отдельно.
 - [Системный контекст и границы — RU](system-context-and-scope.ru.md)
 - [Системный контекст и границы — EN](system-context-and-scope.en.md)
 - [Архитектура и исходная реконструкция ОКР](deshifrator-14-source-reconstruction.ru.md)
@@ -27,8 +27,8 @@
 ## Границы и governance
 
 - ПОСС, ПОМС, ПОШ ВБД — внутренние контуры одного АРМ.
-- `ModuleStationary` / `ModuleMobile` — имена программных компонентов в исходниках; соответствие внутренним контурам требует подтверждения.
-- UMMS / `umms-web` — внешняя система/сервис. Не смешивать с доменом «Граждане».
+- `StationaryClient` / `MobileClient` — имена программных компонентов в исходниках; соответствие внутренним контурам требует подтверждения.
+- External Case Service / `External Case Service-web` — внешняя система/сервис. Не смешивать с доменом «Граждане».
 - Схемы описывают логическую архитектуру; не все связи подтверждены развернутой промышленной топологией.
 
 
@@ -43,8 +43,8 @@ flowchart LR
     OCR --> UI
     UI --> DAL["SQLite Data Access Layer<br/>(ConnectionFactory / SQLiteMaps)"]
     DAL --> LocalDB[("Локальная БД SQLite<br/>(24 прикладные таблицы)")]
-    UI --> SoapClient["UMMS SOAP Client<br/>(UmmsNp proxy)"]
-    SoapClient -. "SOAP 1.1 / XML" .-> ExternalUMMS["Внешний сервис UMMS<br/>(интеграционный контур)"]
+    UI --> SoapClient["External Case Service SOAP Client<br/>(External Case ServiceNp proxy)"]
+    SoapClient -. "SOAP 1.1 / XML" .-> ExternalExternal Case Service["Внешний сервис External Case Service<br/>(интеграционный контур)"]
     LocalDB -. "Репликация / сверка" .-> CentralOracle[("Центральный каталог Oracle")]
 ```
 
@@ -57,7 +57,7 @@ sequenceDiagram
     participant OCR as OCR / MRZ TD3
     participant App as Ядро АРМ
     participant DB as SQLite (Локальная БД)
-    participant SOAP as UMMS SOAP Proxy
+    participant SOAP as External Case Service SOAP Proxy
 
     Op->>OCR: Сканирование документа (MRZ)
     OCR-->>App: Распознанные реквизиты и контрольные суммы
