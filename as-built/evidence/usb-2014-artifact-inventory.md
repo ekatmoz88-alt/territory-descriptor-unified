@@ -161,7 +161,7 @@ namespace ModuleStationary
 - `Common.FingerPrint` работает с файлом `.\conf.dat`;
 - сборщик отпечатка получает аппаратные идентификаторы через WMI и формирует SHA-512-хэш;
 - программа проверяет наличие `ModuleMobile.exe`;
-- в IL самого `MobileConfigurator.exe` не обнаружены вызовы `authorize`, `certificate` или `NpWSService`.
+- в IL самого `MobileConfigurator.exe` не обнаружены вызовы `authorize`, `certificate` или `[SOAP_SERVICE_PROXY]`.
 
 В библиотеке `ServiceClient.dll`, которая лежала рядом в архиве, обнаружены SOAP-метаданные операции `authorize` и поле `certificateField`. Это подтверждает наличие соответствующих типов/метаданных в библиотеке, но **не доказывает**, что конфигуратор вызывает SOAP-авторизацию.
 
