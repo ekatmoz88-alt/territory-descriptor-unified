@@ -8,6 +8,7 @@
 - [Адресная подсистема — модели, справочник типов и поиск ФИАС](address-subsystem.md)
 - [SQLite Data Access Layer](sqlite-data-layer.md)
 - [DbStationary — реестр исходников и доказательств](evidence/dbstationary-source-register.md)
+- [USB 2014 — реестр дополнительных артефактов ModuleMobile, ModuleStationary и Printer](evidence/usb-2014-artifact-inventory.md)
 - [C# / SQLite Data Access Layer Review](docs/data-access-review.md)
 - [External Case Service: модель данных, идентификаторы, SQLite и файловый обмен](umms-data-model-storage-and-transfer.md)
 - `SQLiteDataReaderEx — чтение типизированных значений`
