@@ -3,13 +3,13 @@
 Раздел фиксирует только то, что подтверждается доступными исходниками, конфигурацией, трассировками и отчётами. Отсутствующие исходники и недоказанные связи явно отмечаются.
 
 - [Обзор фактической реализации и границ компонентов](code-inventory.md)
-- [UMMS: модели персоны, SOAP-клиент и пробелы доказательств](umms-client.md)
-- [ModuleMobile 1.40 — локальное хранение, SOAP и файловый обмен](module-mobile-as-built.md)
+- [External Case Service: модели персоны, SOAP-клиент и пробелы доказательств](External Case Service-client.md)
+- [MobileClient 1.40 — локальное хранение, SOAP и файловый обмен](module-mobile-as-built.md)
 - [Адресная подсистема — модели, справочник типов и поиск ФИАС](address-subsystem.md)
 - [SQLite Data Access Layer](sqlite-data-layer.md)
 - [DbStationary — реестр исходников и доказательств](evidence/dbstationary-source-register.md)
 - [C# / SQLite Data Access Layer Review](docs/data-access-review.md)
-- [UMMS: модель данных, идентификаторы, SQLite и файловый обмен](umms-data-model-storage-and-transfer.md)
+- [External Case Service: модель данных, идентификаторы, SQLite и файловый обмен](External Case Service-data-model-storage-and-transfer.md)
 - [SQLiteDataReaderEx — чтение типизированных значений](sources/DbStationary.Data/SQLiteDataReaderEx.md)
 - [SQLiteMaps — сопоставление строк SQLite с моделями](sources/DbStationary.Data/SQLiteMaps.md)
 - [OCR и распознавание шрифтов — реконструкция по исходным листингам](docs/ocr-font-recognition-review.md)
@@ -22,6 +22,6 @@
 ## Ключевые оговорки
 
 - `ConnectionFactory.cs` относится только к SQLite DAL; это не реализация ПОШ ВБД.
-- `UmmsSearchPersonResultViewModel.cs` — модель представления результата поиска, не доказательство SOAP-клиента.
-- `UmmsNp.cs` в публичном дереве как исходный файл отсутствует. Доступны ссылки на него из диагностической трассировки и сгенерированной документации; этого недостаточно для реконструкции полного класса.
+- `External Case ServiceSearchPersonResultViewModel.cs` — модель представления результата поиска, не доказательство SOAP-клиента.
+- `External Case ServiceNp.cs` в публичном дереве как исходный файл отсутствует. Доступны ссылки на него из диагностической трассировки и сгенерированной документации; этого недостаточно для реконструкции полного класса.
 - PostgreSQL-модель из `data-model/` — реконструкция для проверки сценариев, а не производственная физическая схема.
