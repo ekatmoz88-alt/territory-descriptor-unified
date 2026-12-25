@@ -5,6 +5,8 @@
 **Источник:** листинги каталогов съёмного носителя и просмотренный исходный файл `PassportPaintWindow.xaml.cs`.  
 **Ограничение:** исполняемые файлы из этого набора в рамках текущего аудита не запускались. Содержимое не просмотренных исходников, DLL и архивов не предполагается по одним именам файлов.
 
+**Обезличивание публичной копии:** персонально или организационно значимые части отдельных имён файлов заменены нейтральными обозначениями (`[AGENCY]`, `NamedLayout`, `ServiceClient`). Это редакционные псевдонимы для публикации, а не утверждение об исходных именах файлов. Технические роли, версии и проверенные связи сохранены. Секреты, содержимое сертификатов и журналы с потенциальными персональными данными не публикуются.
+
 Этот документ дополняет существующие материалы, а не заменяет их:
 - [Printer.exe — аудит формирования МЧЗ и печати паспорта](../printer-mrz-audit.md)
 - [ModuleMobile 1.40 — локальное хранение, SOAP и файловый обмен](../module-mobile-as-built.md)
@@ -42,13 +44,13 @@
 | `Common.Wpf.dll` / `.pdb` | 112 / 248 kB | 07.10.2014 |
 | `DbCommon.dll` / `.pdb` | 19.0 / 51.5 kB | 07.10.2014 |
 | `DbMobile.dll` / `.pdb` | 3.5 / 7.5 kB | 07.10.2014 |
-| `Umms.dll` / `.pdb` | 127 / 592 kB | 07.10.2014 |
+| `ServiceClient.dll` / `.pdb` | 127 / 592 kB | 07.10.2014 |
 | `ModuleMobile.db3` | 20.0 kB | 28.11.2014 18:18:44 |
 | `System.Data.SQLite.dll` | 264 kB | 19.03.2014 |
 | `SQLite.Interop.dll` | 761 kB | 25.08.2014 |
 | `NLog.dll`, `NLog.config`, `NLog.xml` | 430 kB, 1.1 kB, 749 kB | апрель–май 2014 |
-| `UmmsLog.txt` | 49.5 kB | 14.11.2014 15:18:28 |
-| `conf.dat` | 128 B | 15.12.2026 00:44:24 |
+| `ServiceClientLog.txt` | 49.5 kB | 14.11.2014 15:18:28 |
+| `conf.dat` | 128 B | декабрь 2026 |
 
 Также присутствуют `ModuleMobile.vshost.exe`, его config и manifest.
 
@@ -60,13 +62,13 @@
 
 ### 2.1. Справочники ModuleMobile 1.22
 
-В `ModuleMobile/Dics/` перечислены CSV:
+В `ModuleMobile/Dics/` перечислены CSV (имя одного файла с обозначением ведомства в публичной копии заменено нейтральным маркером):
 
 - `dict_country.csv` — 24.9 kB;
 - `dict_docstatus.csv` — 923 B;
 - `dict_documenttype.csv` — 7.0 kB;
 - `dict_housing_type.csv` — 748 B;
-- `dict_official_organ_FMS.csv` — 1.2 MB;
+- `dict_official_organ_[AGENCY].csv` — 1.2 MB;
 - `dict_reason.csv` — 1.5 kB;
 - `dict_region.csv` — 5.4 kB;
 - `dict_rp_ApplicationPlace.csv` — 199 B.
@@ -75,13 +77,13 @@
 
 ## 3. ModuleStationary 1.22: каталог Common
 
-В `ModuleStationary/Common/` обнаружены три XML-файла:
+В `ModuleStationary/Common/` обнаружены три XML-файла. Имя одного макета в публичной копии заменено на `NamedLayout.xml`, чтобы не публиковать фамилию из исходного имени:
 
 | Файл | Размер | Время изменения |
 |---|---:|---|
 | `ClearLayout.xml` | 5.9 kB | 16.06.2014 22:17:26 |
 | `EmptyLayout.xml` | 12.1 kB | 16.06.2014 22:17:28 |
-| `SuvorovLayout.xml` | 12.4 kB | 16.06.2014 22:17:28 |
+| `NamedLayout.xml` | 12.4 kB | 16.06.2014 22:17:28 |
 
 Названия позволяют предположить, что это варианты или шаблоны макетов. Точная схема XML, типы элементов, способ загрузки и связь с конкретным окном ещё не подтверждены чтением файлов и вызывающего кода. Не следует автоматически считать эти XML теми же ресурсами, что и макеты из проекта `Printer / PassportPaint`.
 
@@ -129,8 +131,8 @@ namespace ModuleStationary
 - `certificate.crt` — 1.0 kB, время изменения 17.11.2014 20:23:34;
 - `MobileConfigurator.7z` — 174 kB;
 - копии `SQLite.Interop.dll` и `System.Data.SQLite.xml` с суффиксами в именах;
-- исходники SQLite и UMMS, включая `ConnectionFactory.cs`, `SQLiteMaps.cs`, `SQLiteCommandEx.cs`, `SQLiteDataReaderEx.cs`, `UmmsNp.cs`, `UmmsLogger.cs`, `UmmsPersonModel.cs`, `SecurityProvider.cs`;
-- несколько файлов `UmmsLog*.txt`;
+- исходники SQLite и служебный SOAP-модуль, включая `ConnectionFactory.cs`, `SQLiteMaps.cs`, `SQLiteCommandEx.cs`, `SQLiteDataReaderEx.cs`, `ServiceClientProxy.cs`, `ServiceClientLogger.cs`, `ServicePersonModel.cs`, `SecurityProvider.cs`;
+- несколько файлов `ServiceClientLog*.txt`;
 - SQL-скрипты Oracle/DMRS и XSLT-файлы;
 - архивы, документы, таблицы и вспомогательные файлы.
 
@@ -152,7 +154,7 @@ namespace ModuleStationary
 
 ### 5.3. MobileConfigurator.7z: ранее исследованный экземпляр
 
-Ранее исследованный экземпляр архива `MobileConfigurator.7z` имел размер 178,043 байта; в нём было 8 файлов и один каталог, общий размер распакованного содержимого — 707,885 байт. В составе были `MobileConfigurator.exe`, его config, `Umms.dll`, `Common.dll`, `Common.Data.dll`, `NLog.dll`, `NLog.config` и `conf.dat`.
+Ранее исследованный экземпляр архива `MobileConfigurator.7z` имел размер 178,043 байта; в нём было 8 файлов и один каталог, общий размер распакованного содержимого — 707,885 байт. В составе были `MobileConfigurator.exe`, его config, `ServiceClient.dll`, `Common.dll`, `Common.Data.dll`, `NLog.dll`, `NLog.config` и `conf.dat`.
 
 По декомпиляции `MobileConfigurator.exe`:
 - кнопка `btnFingerPrintGen` вызывает `FingerPrint.CreateFile(selectedPath)`;
@@ -161,7 +163,7 @@ namespace ModuleStationary
 - программа проверяет наличие `ModuleMobile.exe`;
 - в IL самого `MobileConfigurator.exe` не обнаружены вызовы `authorize`, `certificate` или `NpWSService`.
 
-В `Umms.dll`, которая лежала рядом в архиве, обнаружены SOAP-метаданные операции `authorize` и поле `certificateField`. Это подтверждает наличие соответствующих типов/метаданных в библиотеке, но **не доказывает**, что конфигуратор вызывает SOAP-авторизацию.
+В библиотеке `ServiceClient.dll`, которая лежала рядом в архиве, обнаружены SOAP-метаданные операции `authorize` и поле `certificateField`. Это подтверждает наличие соответствующих типов/метаданных в библиотеке, но **не доказывает**, что конфигуратор вызывает SOAP-авторизацию.
 
 `conf.dat` в этом исследованном комплекте — файл аппаратного отпечатка, а не сертификат. В самом архиве не обнаружены файлы с расширениями `.crt`, `.cer`, `.p12`, `.pfx`, `.pem` или `.key`.
 
@@ -176,7 +178,7 @@ namespace ModuleStationary
 В каталоге `DLL/` и его вложенных папках перечислены:
 - исходники WPF-проекта печати: `MainPaintControl.xaml.cs`, `MainWindow.xaml.cs`, `MainWindowCommands.cs`, `MchzBuilder.cs`, `PageLayoutModel.cs`, `PassportLayoutModel.cs`, `PassportPage.xaml.cs` и другие;
 - модели и редакторы элементов макета: `BackgroundModel.cs`, `DefaultLayoutProvider.cs`, `FrameLineModel.cs`, `LineBaseModel.cs`, `TextBoxLineModel.cs`, `UserLayoutProvider.cs`, `GroupLineEditor.xaml.cs`, `TextBoxLineEditor.xaml.cs`;
-- бинарные файлы `Printer.exe`, `PrinterDesigner.dll`, `PrinterDriver.dll`, `DbStationary.dll`, `Common.dll`, `Common.Data.dll`, `Umms.dll` и PDB-файлы;
+- бинарные файлы `Printer.exe`, `PrinterDesigner.dll`, `PrinterDriver.dll`, `DbStationary.dll`, `Common.dll`, `Common.Data.dll`, `ServiceClient.dll` и PDB-файлы;
 - несколько вложенных комплектов с разными размерами и временами изменения DLL/PDB.
 
 Это подтверждает наличие нескольких исходных и бинарных вариантов печатного компонента на носителе. Без хэширования и анализа метаданных нельзя утверждать, какие файлы образуют согласованный дистрибутив и какие из них соответствуют версиям 1.22–1.40.
@@ -191,7 +193,7 @@ namespace ModuleStationary
 - `LoginWindow.xaml.cs`;
 - `MainWindowDebug.cs`;
 - `CaseProvider.cs` в одном из глубоких вложенных каталогов;
-- несколько файлов `UmmsLog.txt` с разными размерами и временами изменения.
+- несколько файлов `ServiceClientLog.txt` с разными размерами и временами изменения.
 
 Это инвентарное наблюдение. Пока не установлено, какие именно файлы относятся к одной сборке, являются ли они исходниками отдельного приложения или рабочими копиями, и как этот каталог связан с `ModuleMobile` / `ModuleStationary`.
 
@@ -230,7 +232,7 @@ namespace ModuleStationary
 1. Снять рекурсивный inventory пяти версий с SHA-256 для EXE, DLL, PDB, DB3, конфигураций и XML.
 2. Для каждой версии сохранить assembly name, assembly version, file version, product version и target framework.
 3. Прочитать `PassportPaintWindow.xaml`; найти все ссылки `new PassportPaintWindow` и `Show()` / `ShowDialog()`.
-4. Прочитать `ClearLayout.xml`, `EmptyLayout.xml`, `SuvorovLayout.xml` и найти код их загрузки.
+4. Прочитать `ClearLayout.xml`, `EmptyLayout.xml`, `NamedLayout.xml` и найти код их загрузки.
 5. Снять `sqlite_schema` из `ModuleMobile.db3` версии 1.22 в read-only режиме; сравнить с проверенной БД 1.40, не смешивая результаты.
 6. Сопоставить `PrinterDriver.dll` и PDB по хэшам и debug directory/CodeView metadata.
 7. Проверить `CaseProvider.cs` и другие файлы каталога `мс` отдельно от уже зарегистрированного `DbStationary.Data`.
