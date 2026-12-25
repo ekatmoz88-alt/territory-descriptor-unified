@@ -1,10 +1,10 @@
-# АРМ ППО «Территория» / АРМ обработки досье
+# Document Processing Workstation / АРМ обработки досье
 
 - [Overview](/)
 
 ## 1. As-Specified
 - [Требования и спецификации](/specs/README.md)
-- [ОКР «Дискриптор-14»](/specs/okr-diskriptor-14.md)
+- [ОКР «Reference Workstation Project»](/specs/okr-diskriptor-14.md)
   * [Контур ПОШ ВБД ↔ ВБД](specs/posh-vbd-gateway-spec.md)
 - [Технические требования](/specs/technical-requirements.md)
 - [Спецификации внутренних контуров](/specs/subsystems.md)
@@ -18,9 +18,9 @@
 ## 3. As-Built
 - [Reverse Engineering](/as-built/README.md)
 - [Инвентаризация кода](/as-built/code-inventory.md)
-- [UMMS client и модели персоны](/as-built/umms-client.md)
-  * [UMMS SOAP Faults и исключения](as-built/umms-soap-faults.md)
-- [UMMS — инвентаризация компонентов клиента](/as-built/umms-descriptor-inventory.md)
+- [External Case Service client и модели персоны](/as-built/External Case Service-client.md)
+  * [External Case Service SOAP Faults и исключения](as-built/External Case Service-soap-faults.md)
+- [External Case Service — инвентаризация компонентов клиента](/as-built/External Case Service-descriptor-inventory.md)
 - [Адресная подсистема — модели, справочник типов и поиск ФИАС](/as-built/address-subsystem.md)
 - [MRZ TD3 — структура и контрольные цифры](/as-built/mrz-td3-spec.md)
 - [Printer.exe — аудит формирования МЧЗ](/as-built/printer-mrz-audit.md)
