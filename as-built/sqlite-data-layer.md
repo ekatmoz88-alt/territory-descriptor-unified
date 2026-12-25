@@ -33,6 +33,19 @@
 
 Подробный DDL, проверенные количества, поведение INSERT/SELECT, путь передачи `dat.umms` и матрица доказательств: [UMMS: модель данных, идентификаторы, SQLite и файловый обмен](./umms-data-model-storage-and-transfer.md).
 
+## Связь с `DbStationary.Providers.CaseProvider` и таблицей `CaseXml`
+
+По результатам анализа исходников (`DbStationary.Providers.CaseProvider`, `SQLiteMaps.cs`, `ConnectionFactory.cs`) и файлов `ModuleStationary.db3` подтверждены следующие особенности работы с таблицей `CaseXml`:
+
+- **Роль провайдера:** класс `DbStationary.Providers.CaseProvider` использует SQLite-слой (`ConnectionFactory.cs`, `SQLiteCommandEx`) для локального хранения и чтения дел стационарной станции (`UmmsCaseModel`, `UmmsPersonModel`, `UmmsDocumentModel`, `UmmsAddressModel`).
+- **DDL и запись (`InsertCaseXml`):** в таблице `CaseXml` подтверждён столбец `Declarent INT` наряду с `DossierID`, `DataXml`, `CaseID` и датой создания. Метод `InsertCaseXml` записывает `DossierID`, `DataXml`, `Declarent` и `Created` (столбец `CaseID` в SQL `INSERT` не передаётся); после вставки локальный SQLite row ID присваивается `UmmsCaseModel.Id`.
+- **Чтение и маппинг (`LoadCases` и `CaseXmlModelMap`):** при загрузке дел `LoadCases` читает строки `CaseXml` и разделяет выборки связанных дел на две категории по значению `Declarent` (при пустом результате возвращает `null`, исключения логируются через `UmmsLogger` и пробрасываются далее). Маппер `CaseXmlModelMap` считывает оболочку строки, но не переносит отдельный столбец `Declarent` и внешние ID-столбцы в восстановленную модель — сама модель десериализуется из `DataXml`.
+- **Транзакционный риск:** по результатам ревью кода (`data-access-review.html`) зафиксировано, что `ConnectionFactory.cs` возвращает общий экземпляр соединения (singleton без видимой блокировки), на котором `CaseProvider.cs` открывает транзакции.
+
+### Границы подтверждения по полю `Declarent`
+
+Подтверждён только тип столбца (`Declarent INT`), его участие в `InsertCaseXml` и разделении выборок при загрузке в `LoadCases`. Точная бизнес-семантика числовых значений `Declarent` и правила их валидации в серверной или SOAP-логике по исследованным материалам не установлены.
+
 ## Граница вывода
 
 Подтверждён только DDL и фактическое содержимое исследованных таблиц и локальных файлов БД. Это не полная схема всех таблиц системы и не физическая схема серверной ведомственной БД. Причина NULL в `AddressXml.AddressID` и происхождение 25 ненулевых значений `UmmsCaseModel.Id` пока не установлены.
