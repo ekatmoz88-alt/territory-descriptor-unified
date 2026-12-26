@@ -10,6 +10,8 @@
 | Испытания и дефекты | [ПМИ и ТЗ](../specs/README.md) | [Контуры ПОСС/ПОМС/ПОШ ВБД](../architecture/README.md) | [Отчёт и реестр дефектов](../verification/test-report-summary.md) | Статусы перенесены из отчёта от 24.11.2026 |
 | Логическая модель данных | [Требования к данным](../specs/docs/02-functional-subsystems.md) | [Модель данных](../data-model/reconstructed-erd.md) | `DDL / миграции` | Реконструированная модель PostgreSQL, не production DB |
 
+| Пробелы доказательств и runtime-трассировка | [Спецификации и ограничения](../specs/README.md) | [Границы архитектуры](../architecture/system-context-and-scope.ru.md) | [Реестр источников DbStationary](evidence/dbstationary-source-register.md#пробелы-доказательств) | Зафиксированы пробелы `DBS-GAP-001`..`DBS-GAP-006` (включая отсутствие runtime traces и фокусных тестов — `DBS-GAP-005`) |
+
 ## Правила трассировки
 
 - Один и тот же термин не означает тождество разных систем, сервисов и доменных областей.
